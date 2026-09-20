@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Keydence — Key Visualizer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: transparent;
+    font-family: "Courier New", monospace;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 32px;
+  }
+
+  .panel {
+    background: rgba(13, 13, 16, 0.88);
+    border: 1px solid #222a3a;
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    backdrop-filter: blur(12px);
+  }
+
+  .label {
+    font-size: 11px;
+    color: #7e8aa3;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .kb-wrap {
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+  }
+
+  /* ── Main keyboard ── */
+  .keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .row {
+    display: flex;
+    gap: 5px;
+  }
+
+  .key {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    min-width: 40px;
+    padding: 0 6px;
+    background: #11151f;
+    border: 1px solid #222a3a;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #4a5568;
+    letter-spacing: 0.5px;
+    transition: background 0.06s, color 0.06s, box-shadow 0.06s, border-color 0.06s;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .key.active {
+    background: #5fe0d4;
+    color: #0d0d10;
+    border-color: #5fe0d4;
+    box-shadow: 0 0 14px rgba(95, 224, 212, 0.4);
+  }
+
+  /* ── Numpad (CSS Grid for tall keys) ── */
+  .numpad {
+    display: grid;
+    grid-template-columns: repeat(4, 40px);
+    grid-template-rows: repeat(5, 40px);
+    gap: 5px;
+  }
+
+  .numpad .key { min-width: unset; width: 40px; }
+  .numpad .key.span2 { grid-row: span 2; height: 85px; }
+  .numpad .key.span2h { grid-column: span 2; width: 85px; }
+
+  /* Nav + arrow cluster */
+  .nav-cluster {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .nav-top {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    gap: 5px;
+  }
+
+  .arrow-cluster {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    grid-template-rows: repeat(2, 40px);
+    gap: 5px;
+    margin-top: 5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <div class="label">keydence</div>
+  <div class="kb-wrap">
+    <div class="keyboard" id="keyboard"></div>
+
+    <div class="nav-cluster">
+      <div class="nav-top" id="nav-top"></div>
+      <div class="arrow-cluster" id="arrow-cluster"></div>
+    </div>
+
+    <div class="numpad" id="numpad"></div>
+  </div>
+</div>
+
+<script>
+const KEY_H = 40;
+const GAP   = 5;
+const U     = KEY_H + GAP; // one unit
+
+// ── Main keyboard rows ──
+// Each entry: string = single key, object = {label, code, w} where w is width in px
+const ROWS = [
+  [
+    {l:'`',c:'Backquote'},{l:'1',c:'Digit1'},{l:'2',c:'Digit2'},{l:'3',c:'Digit3'},
+    {l:'4',c:'Digit4'},{l:'5',c:'Digit5'},{l:'6',c:'Digit6'},{l:'7',c:'Digit7'},
+    {l:'8',c:'Digit8'},{l:'9',c:'Digit9'},{l:'0',c:'Digit0'},{l:'-',c:'Minus'},
+    {l:'=',c:'Equal'},{l:'⌫',c:'Backspace',w:80}
+  ],
+  [
+    {l:'Tab',c:'Tab',w:60},{l:'Q',c:'KeyQ'},{l:'W',c:'KeyW'},{l:'E',c:'KeyE'},
+    {l:'R',c:'KeyR'},{l:'T',c:'KeyT'},{l:'Y',c:'KeyY'},{l:'U',c:'KeyU'},
+    {l:'I',c:'KeyI'},{l:'O',c:'KeyO'},{l:'P',c:'KeyP'},{l:'[',c:'BracketLeft'},
+    {l:']',c:'BracketRight'},{l:'\\',c:'Backslash',w:60}
+  ],
+  [
+    {l:'Caps',c:'CapsLock',w:70},{l:'A',c:'KeyA'},{l:'S',c:'KeyS'},{l:'D',c:'KeyD'},
+    {l:'F',c:'KeyF'},{l:'G',c:'KeyG'},{l:'H',c:'KeyH'},{l:'J',c:'KeyJ'},
+    {l:'K',c:'KeyK'},{l:'L',c:'KeyL'},{l:';',c:'Semicolon'},{l:"'",c:'Quote'},
+    {l:'Enter',c:'Enter',w:90}
+  ],
+  [
+    {l:'Shift',c:'ShiftLeft',w:90},{l:'Z',c:'KeyZ'},{l:'X',c:'KeyX'},{l:'C',c:'KeyC'},
+    {l:'V',c:'KeyV'},{l:'B',c:'KeyB'},{l:'N',c:'KeyN'},{l:'M',c:'KeyM'},
+    {l:',',c:'Comma'},{l:'.',c:'Period'},{l:'/',c:'Slash'},{l:'Shift',c:'ShiftRight',w:110}
+  ],
+  [
+    {l:'Ctrl',c:'ControlLeft',w:60},{l:'Alt',c:'AltLeft',w:50},
+    {l:'',c:'Space',w:290},
+    {l:'Alt',c:'AltRight',w:50},{l:'Ctrl',c:'ControlRight',w:60}
+  ]
+];
+
+const keyEls = {};
+const kb = document.getElementById('keyboard');
+
+ROWS.forEach(row => {
+  const rowEl = document.createElement('div');
+  rowEl.className = 'row';
+  row.forEach(k => {
+    const el = document.createElement('div');
+    el.className = 'key';
+    if (k.w) el.style.minWidth = k.w + 'px';
+    el.textContent = k.l;
+    el.dataset.code = k.c;
+    rowEl.appendChild(el);
+    keyEls[k.c] = el;
+  });
+  kb.appendChild(rowEl);
+});
+
+// ── Nav cluster ──
+const NAV_TOP = [
+  {l:'Ins',c:'Insert'},{l:'Home',c:'Home'},{l:'PgUp',c:'PageUp'},
+  {l:'Del',c:'Delete'},{l:'End',c:'End'},{l:'PgDn',c:'PageDown'},
+];
+const navTop = document.getElementById('nav-top');
+NAV_TOP.forEach(k => {
+  const el = document.createElement('div');
+  el.className = 'key';
+  el.textContent = k.l;
+  el.dataset.code = k.c;
+  navTop.appendChild(el);
+  keyEls[k.c] = el;
+});
+
+const ARROWS = [
+  {l:'↑',c:'ArrowUp',  col:2,row:1},
+  {l:'←',c:'ArrowLeft',col:1,row:2},
+  {l:'↓',c:'ArrowDown',col:2,row:2},
+  {l:'→',c:'ArrowRight',col:3,row:2},
+];
+const arrowCluster = document.getElementById('arrow-cluster');
+ARROWS.forEach(k => {
+  const el = document.createElement('div');
+  el.className = 'key';
+  el.style.gridColumn = k.col;
+  el.style.gridRow = k.row;
+  el.textContent = k.l;
+  el.dataset.code = k.c;
+  arrowCluster.appendChild(el);
+  keyEls[k.c] = el;
+});
+
+// ── Numpad (grid placement) ──
+// [label, code, col, row, colSpan, rowSpan]
+const NP = [
+  ['Num','NumLock',    1,1,1,1],
+  ['/','NumpadDivide', 2,1,1,1],
+  ['*','NumpadMultiply',3,1,1,1],
+  ['−','NumpadSubtract',4,1,1,1],
+  ['7','Numpad7',      1,2,1,1],
+  ['8','Numpad8',      2,2,1,1],
+  ['9','Numpad9',      3,2,1,1],
+  ['+','NumpadAdd',    4,2,1,2],  // spans 2 rows
+  ['4','Numpad4',      1,3,1,1],
+  ['5','Numpad5',      2,3,1,1],
+  ['6','Numpad6',      3,3,1,1],
+  ['1','Numpad1',      1,4,1,1],
+  ['2','Numpad2',      2,4,1,1],
+  ['3','Numpad3',      3,4,1,1],
+  ['↵','NumpadEnter',  4,4,1,2],  // spans 2 rows
+  ['0','Numpad0',      1,5,2,1],  // spans 2 cols
+  ['.','NumpadDecimal',3,5,1,1],
+];
+
+const np = document.getElementById('numpad');
+NP.forEach(([label, code, col, row, cs, rs]) => {
+  const el = document.createElement('div');
+  el.className = 'key';
+  el.style.gridColumn = cs > 1 ? `${col} / span ${cs}` : col;
+  el.style.gridRow    = rs > 1 ? `${row} / span ${rs}` : row;
+  if (cs > 1) el.style.width  = (cs * KEY_H + (cs-1) * GAP) + 'px';
+  if (rs > 1) el.style.height = (rs * KEY_H + (rs-1) * GAP) + 'px';
+  el.textContent = label;
+  el.dataset.code = code;
+  np.appendChild(el);
+  keyEls[code] = el;
+});
+
+// ── Key events (local fallback) ──
+document.addEventListener('keydown', e => {
+  e.preventDefault();
+  const el = keyEls[e.code];
+  if (el) el.classList.add('active');
+});
+
+document.addEventListener('keyup', e => {
+  const el = keyEls[e.code];
+  if (el) el.classList.remove('active');
+});
+
+// ── WebSocket (global keypresses from keyserver.py) ──
+function connectWS() {
+  const ws = new WebSocket('ws://localhost:8766');
+
+  ws.onopen = () => {
+    console.log('Key server connected');
+  };
+
+  ws.onmessage = ({ data }) => {
+    try {
+      const { type, code } = JSON.parse(data);
+      const el = keyEls[code];
+      if (!el) return;
+      if (type === 'keydown') el.classList.add('active');
+      if (type === 'keyup')   el.classList.remove('active');
+    } catch {}
+  };
+
+  ws.onclose = () => {
+    // Retry every 2s if server isn't running yet
+    setTimeout(connectWS, 2000);
+  };
+}
+
+connectWS();
+</script>
+</body>
+</html>

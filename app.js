@@ -17,7 +17,7 @@ const downloads = {
     win: "https://github.com/cjdanoy/technical-debt/releases/download/SaySo/Say.So.zip",
   },
   "WASDaug": {
-    win: "https://github.com/cjdanoy/technical-debt/releases/download/vst/Keydence.vst3",
+    win: "https://github.com/cjdanoy/technical-debt/releases/download/vst/WASDaug.vst3",
   },
   "Dank Machine XT": {
     win: "https://github.com/cjdanoy/technical-debt/releases/download/drummachinext/Dank.Machine.XT.vst3",
