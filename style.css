@@ -277,3 +277,5 @@ dialog > small { color: var(--dim); font-size: 9px; }
 .howto-page { padding-top: 72px; }
 .name-expansion { margin: -6px 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -.03em; color: var(--muted); }
 .plugin-meta .name-expansion { margin: -8px 0 0; font-size: 28px; }
+.manifesto-inner { justify-items: center; text-align: center; }
+.manifesto p { margin-inline: auto; }
