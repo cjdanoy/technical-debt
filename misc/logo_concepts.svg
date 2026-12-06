@@ -10,7 +10,7 @@
 
   <rect width="1200" height="1500" fill="#0a0e1a"/>
   <text x="60" y="70" fill="#d8e0f0" font-size="30" font-weight="700" letter-spacing="3">LOGO DIRECTIONS</text>
-  <text x="60" y="100" fill="#8a94ad" font-size="15">Technical Debt (company) + Keydence (product) · navy / amber / teal</text>
+  <text x="60" y="100" fill="#8a94ad" font-size="15">Technical Debt (company) + WASDaug (product) · navy / amber / teal</text>
 
   <!-- ============ TECHNICAL DEBT MARKS ============ -->
   <text x="60" y="160" fill="#ffb347" font-size="18" font-weight="700" letter-spacing="2">TECHNICAL DEBT — COMPANY MARKS</text>
@@ -68,8 +68,8 @@
   </g>
   <text x="920" y="430" fill="#8a94ad" font-size="13">TD-4  lowercase wordmark with a blinking terminal cursor — code/dev feel</text>
 
-  <!-- ============ KEYDENCE MARKS ============ -->
-  <text x="60" y="510" fill="#ffb347" font-size="18" font-weight="700" letter-spacing="2">KEYDENCE — PRODUCT MARKS</text>
+  <!-- ============ WASDAUG MARKS ============ -->
+  <text x="60" y="510" fill="#ffb347" font-size="18" font-weight="700" letter-spacing="2">WASDAUG — PRODUCT MARKS</text>
 
   <!-- K1: key + cadence wave -->
   <g transform="translate(80,550)">
@@ -130,10 +130,10 @@
   <text x="60" y="888" fill="#8a94ad" font-size="14">Same tile, different glyph + accent. Instantly reads as "a Technical Debt plugin."</text>
 
   <g transform="translate(80,910)">
-    <!-- Keydence -->
+    <!-- WASDaug -->
     <rect x="0" y="0" width="120" height="120" rx="26" fill="url(#amber)"/>
     <text x="60" y="86" fill="#0a0e1a" font-size="74" font-weight="900" text-anchor="middle">K</text>
-    <text x="60" y="150" fill="#d8e0f0" font-size="15" font-weight="700" text-anchor="middle">KEYDENCE</text>
+    <text x="60" y="150" fill="#d8e0f0" font-size="15" font-weight="700" text-anchor="middle">WASDAUG</text>
     <text x="60" y="170" fill="#8a94ad" font-size="12" text-anchor="middle">chord machine</text>
   </g>
 
@@ -180,5 +180,5 @@
   <text x="60" y="1360" fill="#ffb347" font-size="18" font-weight="700" letter-spacing="2">MY PICK</text>
   <text x="80" y="1395" fill="#d8e0f0" font-size="15">Company: <tspan fill="#ffb347" font-weight="700">TD-4 wordmark</tspan> for headers + <tspan fill="#ffb347" font-weight="700">TD-2 monogram</tspan> as the tiny icon.</text>
   <text x="80" y="1422" fill="#d8e0f0" font-size="15">Product: <tspan fill="#ffb347" font-weight="700">K-4 rounded-tile icon</tspan> system — scales perfectly and unifies the whole family.</text>
-  <text x="80" y="1449" fill="#d8e0f0" font-size="15">Use <tspan fill="#5fe0d4" font-weight="700">K-3 wave wordmark</tspan> as the big KEYDENCE logotype inside the plugin header.</text>
+  <text x="80" y="1449" fill="#d8e0f0" font-size="15">Use <tspan fill="#5fe0d4" font-weight="700">K-3 wave wordmark</tspan> as the big WASDAUG logotype inside the plugin header.</text>
 </svg>

@@ -1,15 +1,15 @@
 ========================================================
- KEYDENCE  v4.1.1   —   by Technical Debt
+ WASDAUG  v4.1.1   —   by Technical Debt
  A keyboard / numpad chord machine (MIDI plugin)
 ========================================================
 
 WHAT IT IS
-KEYDENCE turns single keys into full, voice-led chords. You hold
-a quality on the numpad and play a note on your keyboard; KEYDENCE
+WASDAUG turns single keys into full, voice-led chords. You hold
+a quality on the numpad and play a note on your keyboard; WASDAUG
 builds the chord, leads it smoothly from the previous one, and can
 arpeggiate, add bass, lock to a scale, and more.
 
-IMPORTANT: KEYDENCE is a MIDI plugin. It does not make sound on its
+IMPORTANT: WASDAUG is a MIDI plugin. It does not make sound on its
 own — it sends MIDI notes to whatever instrument follows it. Put a
 synth, piano, or sampler after it (see "Routing" below).
 
@@ -17,7 +17,7 @@ synth, piano, or sampler after it (see "Routing" below).
 --------------------------------------------------------
  INSTALL  (Windows, VST3)
 --------------------------------------------------------
-1. Copy "Keydence.vst3" into your VST3 folder:
+1. Copy "WASDaug.vst3" into your VST3 folder:
       C:\Program Files\Common Files\VST3
    (or your user VST3 folder if you keep plugins there)
 
@@ -30,13 +30,13 @@ synth, piano, or sampler after it (see "Routing" below).
 --------------------------------------------------------
  ROUTING  (how to hear it)
 --------------------------------------------------------
-KEYDENCE outputs MIDI on channel 1. Place an instrument after it:
+WASDAUG outputs MIDI on channel 1. Place an instrument after it:
 
-  Ableton:  Put KEYDENCE on a MIDI track, then add an instrument
+  Ableton:  Put WASDAUG on a MIDI track, then add an instrument
             AFTER it on the same track. Play your keyboard.
   Logic:    Use it as a MIDI FX before the instrument.
-  FL:       Route KEYDENCE's MIDI out to an instrument channel.
-  Reaper:   Add KEYDENCE, then the instrument, on the same track.
+  FL:       Route WASDAUG's MIDI out to an instrument channel.
+  Reaper:   Add WASDAUG, then the instrument, on the same track.
 
 
 --------------------------------------------------------

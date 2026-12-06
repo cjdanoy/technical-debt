@@ -7,7 +7,7 @@ You can edit this site with any text editor, including Notepad or Visual Studio 
 - `index.html` contains all visible text, links, product descriptions, and page sections.
 - `style.css` controls colors, spacing, fonts, and layout.
 - `app.js` controls the signup popups and confirmation messages.
-- `assets/keydence.webp` and `assets/hh-44.webp` are the product pictures used by the page. The original full-size PNG files are kept alongside them.
+- `assets/wasdaug.webp` and `assets/hh-44.webp` are the product pictures used by the page. The original full-size PNG files are kept alongside them.
 
 ## Common changes
 
@@ -23,12 +23,12 @@ Find `hello@example.com` and replace it with your email address.
 
 Export your real photo as PNG or JPG, put it in the `assets` folder, then either:
 
-1. Name it `keydence.webp` or `hh-44.webp` to replace the current image without changing code.
+1. Name it `wasdaug.webp` or `hh-44.webp` to replace the current image without changing code.
 2. Use a new filename and update the matching `src="assets/..."` line in `index.html`.
 
 ### Change product text
 
-Search `index.html` for `Keydence` or `HH-44`. The heading, description, features, and status are all grouped together in each product's `<article>` block.
+Search `index.html` for `WASDaug` or `HH-44`. The heading, description, features, and status are all grouped together in each product's `<article>` block.
 
 ### Add another product
 

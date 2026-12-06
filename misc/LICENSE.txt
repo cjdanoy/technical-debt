@@ -1,22 +1,22 @@
-KEYDENCE
+WASDAUG
 Copyright (c) 2026 Technical Debt (Christian Danoy)
 
 This software is provided free of charge.
 
 PERMISSIONS
 You are free to:
-  - Use KEYDENCE for any purpose, including commercial music production
+  - Use WASDAUG for any purpose, including commercial music production
   - Use it in any number of projects, releases, or performances
   - Install it on any computers you own
 
 You may NOT:
-  - Sell, resell, sublicense, or redistribute KEYDENCE itself,
+  - Sell, resell, sublicense, or redistribute WASDAUG itself,
     whether modified or unmodified, for money
   - Repackage it as your own product or remove this notice
   - Distribute modified versions without clearly marking them as
     modified and unaffiliated with Technical Debt
 
-Music you create using KEYDENCE is 100% yours. No attribution
+Music you create using WASDAUG is 100% yours. No attribution
 required, no royalties, no strings.
 
 DISCLAIMER
@@ -28,8 +28,8 @@ CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-KEYDENCE and Technical Debt are names used by Christian Danoy.
-KEYDENCE is an independent product and is not affiliated with,
+WASDAUG and Technical Debt are names used by Christian Danoy.
+WASDAUG is an independent product and is not affiliated with,
 endorsed by, or derived from any other instrument or manufacturer.
 
 Contact: [your email or website]
