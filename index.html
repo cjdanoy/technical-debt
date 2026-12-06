@@ -35,45 +35,96 @@
   </header>
 
   <main id="top">
-    <section class="te-hero wrap">
-      <div class="te-panel">
-        <div class="te-top mono">
-          <span>td-000</span>
-          <span>technical debt</span>
-          <span>independent music software</span>
-          <span class="te-power"><i></i>on</span>
+    <section class="hx-seq wrap">
+      <div class="hx-head">
+        <h1>technical<br>debt<span>.</span></h1>
+        <p class="mono">this banner is an instrument.<br>press play. click the steps.</p>
+      </div>
+      <div class="hx-machine">
+        <div class="hx-transport mono">
+          <button id="hx-play" aria-label="Play">▶</button>
+          <span class="hx-bpm">bpm <button id="hx-down" aria-label="Slower">−</button><b id="hx-bpm">120</b><button id="hx-up" aria-label="Faster">+</button></span>
+          <span id="hx-step">01 / 16</span>
+          <span class="hx-tools"><button id="hx-rand">random</button><button id="hx-clear">clear</button></span>
         </div>
-        <div class="te-main">
-          <div class="te-title">
-            <h1>technical<br>debt<b>.</b></h1>
-            <p>make the plugin you always needed.<br>made by one. free for all.</p>
-          </div>
-          <div class="te-device">
-            <div class="te-screen">
-              <div class="te-screen-top mono"><span id="te-code">td-007</span><span>free</span></div>
-              <div class="te-screen-name" id="te-name">say so</div>
-              <div class="te-screen-type mono" id="te-type">voice controller</div>
-              <div class="te-steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div class="te-keys">
-              <a class="te-key active" href="sayso.html" data-code="td-007" data-name="say so" data-type="voice controller"><span class="mono">01</span>say so</a>
-              <a class="te-key" href="wasdaug.html" data-code="td-001" data-name="wasdaug" data-type="midi controller"><span class="mono">02</span>wasdaug</a>
-              <a class="te-key" href="linkclick.html" data-code="td-008" data-name="link click" data-type="max for live device"><span class="mono">03</span>link click</a>
-              <a class="te-key" href="breakdown.html" data-code="td-009" data-name="break down" data-type="max for live device"><span class="mono">04</span>break down</a>
-            </div>
-            <div class="te-knobs" aria-hidden="true">
-              <div><span class="te-knob" style="--r:-40deg"></span><em class="mono">level</em></div>
-              <div><span class="te-knob" style="--r:25deg"></span><em class="mono">tone</em></div>
-              <div><span class="te-knob orange" style="--r:120deg"></span><em class="mono">debt</em></div>
-            </div>
-          </div>
-        </div>
-        <div class="te-bottom mono">
-          <span>four current projects &middot; all free</span>
-          <a href="#instruments">see instruments <b>&#8595;</b></a>
-        </div>
+        <div class="hx-grid" id="hx-grid"></div>
       </div>
     </section>
+    <style>
+      .hx-seq { padding-block: 60px 80px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+      .hx-head h1 { margin: 0; font-size: clamp(60px, 8vw, 118px); line-height: .84; letter-spacing: -.075em; font-weight: 900; color: var(--text); }
+      .hx-head h1 span { color: #ff5a1f; }
+      .hx-head p { margin: 30px 0 0; font-size: 11px; line-height: 1.9; letter-spacing: .08em; color: var(--muted); }
+      .hx-transport { display: flex; align-items: center; gap: 24px; margin-bottom: 16px; font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+      .hx-transport b { color: var(--text); font-weight: 500; }
+      #hx-play { width: 54px; height: 54px; border-radius: 50%; border: 0; background: #ff5a1f; color: #111; font-size: 18px; cursor: pointer; transition: transform .1s; }
+      .hx-bpm { display: flex; align-items: center; gap: 8px; }
+      .hx-bpm button, .hx-tools button { border: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; border-radius: 4px; }
+      .hx-bpm button { width: 22px; height: 22px; padding: 0; }
+      .hx-bpm b { min-width: 26px; text-align: center; }
+      .hx-tools { margin-left: auto; display: flex; gap: 8px; }
+      .hx-tools button { padding: 7px 12px; font-size: 9px; }
+      .hx-bpm button:hover, .hx-tools button:hover { border-color: #ff5a1f; color: #ff5a1f; }
+      #hx-play:active { transform: scale(.92); }
+      .hx-grid { display: grid; grid-template-columns: 54px repeat(16, 1fr); gap: 5px; }
+      .hx-grid .lbl { font-family: "DM Mono", monospace; font-size: 9px; letter-spacing: .12em; color: var(--dim); align-self: center; text-transform: uppercase; }
+      .hx-cell { aspect-ratio: 1; border-radius: 4px; background: #1a1f2b; border: 0; padding: 0; cursor: pointer; transition: background .08s, transform .08s; }
+      .hx-cell:nth-child(4n+2) { background: #222838; }
+      .hx-cell.on { background: #f4f4f6 !important; }
+      .hx-cell.on.r0 { background: #ff5a1f !important; }
+      .hx-cell.now { outline: 1px solid #ff5a1f; outline-offset: 1px; }
+      .hx-cell.on.now { transform: scale(1.12); }
+      @media (max-width: 900px) { .hx-seq { grid-template-columns: 1fr; } }
+    </style>
+    <script>
+    (() => {
+      const rows = ["kick", "snare", "hat", "bass"];
+      const pat = ["1000001000100000", "0000100000001000", "1010101010111010", "1001000100100100"].map(r => [...r].map(Number));
+      const bassNotes = [41, 41, 44, 39];
+      const g = document.getElementById("hx-grid"), cells = [];
+      rows.forEach((n, r) => {
+        const l = document.createElement("span"); l.className = "lbl"; l.textContent = n; g.appendChild(l); cells[r] = [];
+        for (let s = 0; s < 16; s++) {
+          const b = document.createElement("button"); b.className = "hx-cell r" + r + (pat[r][s] ? " on" : ""); b.setAttribute("aria-label", n + " step " + (s + 1));
+          b.onclick = () => { pat[r][s] ^= 1; b.classList.toggle("on", !!pat[r][s]); b.blur(); }; g.appendChild(b); cells[r][s] = b;
+        }
+      });
+      let ac, timer, step = 0, playing = false, bpm = 120;
+      const dur = () => 60 / bpm / 4;
+      function restart() { clearInterval(timer); if (playing) timer = setInterval(tick, dur() * 1000); }
+      function setBpm(v) { bpm = Math.max(60, Math.min(180, v)); document.getElementById("hx-bpm").textContent = bpm; restart(); }
+      document.getElementById("hx-down").onclick = () => setBpm(bpm - 5);
+      document.getElementById("hx-up").onclick = () => setBpm(bpm + 5);
+      function paint() { cells.forEach((row, r) => row.forEach((c, s) => c.classList.toggle("on", !!pat[r][s]))); }
+      document.getElementById("hx-clear").onclick = () => { pat.forEach(r => r.fill(0)); paint(); };
+      const dens = [.3, .18, .55, .3];
+      document.getElementById("hx-rand").onclick = () => { pat.forEach((r, i) => r.forEach((_, s) => r[s] = Math.random() < dens[i] + (i === 0 && s % 4 === 0 ? .4 : 0) ? 1 : 0)); paint(); };
+      function noise(t, len, type, freq, gain) {
+        const buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const src = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain();
+        src.buffer = buf; f.type = type; f.frequency.value = freq; v.gain.setValueAtTime(gain, t); v.gain.exponentialRampToValueAtTime(.001, t + len);
+        src.connect(f).connect(v).connect(ac.destination); src.start(t);
+      }
+      function hit(r, t, s) {
+        if (r === 0) { const o = ac.createOscillator(), v = ac.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(40, t + .12); v.gain.setValueAtTime(.9, t); v.gain.exponentialRampToValueAtTime(.001, t + .35); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + .4); }
+        if (r === 1) noise(t, .18, "bandpass", 1800, .5);
+        if (r === 2) noise(t, .05, "highpass", 7000, .25);
+        if (r === 3) { const o = ac.createOscillator(), f = ac.createBiquadFilter(), v = ac.createGain(); o.type = "sawtooth"; o.frequency.value = 440 * 2 ** ((bassNotes[Math.floor(s / 4)] - 69) / 12); f.type = "lowpass"; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(180, t + .2); v.gain.setValueAtTime(.28, t); v.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(f).connect(v).connect(ac.destination); o.start(t); o.stop(t + .25); }
+      }
+      function tick() {
+        const t = ac.currentTime + .02;
+        cells.forEach((row, r) => { row.forEach((c, s) => c.classList.toggle("now", s === step)); if (pat[r][step]) hit(r, t, step); });
+        document.getElementById("hx-step").textContent = String(step + 1).padStart(2, "0") + " / 16";
+        step = (step + 1) % 16;
+      }
+      document.getElementById("hx-play").onclick = e => {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        playing = !playing; e.currentTarget.textContent = playing ? "■" : "▶";
+        if (playing) { ac.resume(); tick(); restart(); } else { clearInterval(timer); cells.flat().forEach(c => c.classList.remove("now")); }
+      };
+    })();
+    </script>
 
     <section class="manifesto fade-in">
       <div class="wrap manifesto-inner">

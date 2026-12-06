@@ -156,16 +156,3 @@ document.querySelector("#signup-form")?.addEventListener("submit", event => {
   showToast("You're on the list. Thanks for listening.");
 });
 
-// ── Hero faceplate: keys update the screen ──
-const teKeys = document.querySelectorAll(".te-key");
-const teSteps = document.querySelectorAll(".te-steps i");
-teKeys.forEach((key, i) => {
-  key.addEventListener("mouseenter", () => {
-    teKeys.forEach(k => k.classList.remove("active"));
-    key.classList.add("active");
-    document.getElementById("te-code").textContent = key.dataset.code;
-    document.getElementById("te-name").textContent = key.dataset.name;
-    document.getElementById("te-type").textContent = key.dataset.type;
-    teSteps.forEach((s, j) => s.classList.toggle("on", j <= i * 2 + 1 && j >= i * 2));
-  });
-});
