@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#0b0d14"/>
+  <g transform="translate(180,250)">
+    <rect width="840" height="400" rx="28" fill="#e4e3de"/>
+    <rect x="40" y="40" width="500" height="220" rx="14" fill="#141414"/>
+    <text x="70" y="160" font-family="Helvetica, Arial, sans-serif" font-size="110" font-weight="700" fill="#ff5a1f">120.0</text>
+    <text x="70" y="220" font-family="Menlo, monospace" font-size="30" fill="#8c8c87">BPM · 4/4 · LINK</text>
+    <g font-family="Menlo, monospace" font-size="22" fill="#8c8c87">
+      <circle cx="600" cy="80" r="16" fill="#ff5a1f"/><text x="593" y="128">1</text>
+      <circle cx="660" cy="80" r="16" fill="#c7c5c0"/><text x="653" y="128">2</text>
+      <circle cx="720" cy="80" r="16" fill="#c7c5c0"/><text x="713" y="128">3</text>
+      <circle cx="780" cy="80" r="16" fill="#c7c5c0"/><text x="773" y="128">4</text>
+    </g>
+    <g transform="translate(640,210)">
+      <circle r="58" fill="#c7c5c0" stroke="#171717" stroke-width="4"/>
+      <line x1="0" y1="0" x2="34" y2="-40" stroke="#171717" stroke-width="6" stroke-linecap="round"/>
+      <path d="M -41 41 A 58 58 0 1 1 41 -41" fill="none" stroke="#ff5a1f" stroke-width="8"/>
+    </g>
+    <g font-family="Menlo, monospace" font-size="24" fill="#171717">
+      <rect x="40" y="300" width="150" height="56" rx="10" fill="#ff5a1f"/><text x="64" y="337">COUNT-IN</text>
+      <rect x="210" y="300" width="150" height="56" rx="10" fill="#c7c5c0"/><text x="250" y="337">WOOD</text>
+      <rect x="380" y="300" width="160" height="56" rx="10" fill="#c7c5c0"/><text x="400" y="337">CLICK ONLY</text>
+      <text x="600" y="337" fill="#8c8c87">LINK CLICK</text>
+    </g>
+  </g>
+</svg>
