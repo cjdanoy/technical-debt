@@ -58,7 +58,8 @@ document.querySelectorAll("[data-download]").forEach(link => {
     if (files && files[platform]) {
       window.location.href = files[platform];
     } else {
-      showToast(`${product} for ${platform === "mac" ? "Mac" : "Windows"} — coming soon.`);
+      const where = { mac: "Mac", win: "Windows", live: "Ableton Live" }[platform] || platform;
+      showToast(`${product} for ${where} — coming soon.`);
     }
   });
 });
