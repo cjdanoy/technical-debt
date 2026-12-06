@@ -26,10 +26,10 @@
     </a>
     <nav aria-label="Main navigation">
       <a href="#instruments">Instruments</a>
-      <a href="#build">Lab Notes</a>
-      <a href="#about">About</a>
-      <a href="#updates">Updates</a>
       <a href="#legacy">Legacy</a>
+      <a href="#about">About</a>
+      <a href="how-to.html">How to</a>
+      <a href="#updates">Updates</a>
     </nav>
     <a class="header-link" href="mailto:hello@techdebt.audio">Get in touch <span>&#8599;</span></a>
   </header>
@@ -158,10 +158,7 @@
             <li><span>02</span> Full Ableton control: transport, tempo, tracks, clips, mix</li>
             <li><span>03</span> Hands-free chord progression composing via M2TM Notes</li>
           </ul>
-          <div class="download-group">
-            <a class="download-btn" href="#" data-download="Say So" data-platform="mac">
-              <span class="dl-os">Mac</span><span class="dl-fmt mono">Python App — planned</span><span class="dl-arrow">&#8595;</span>
-            </a>
+          <div class="download-group single">
             <a class="download-btn" href="#" data-download="Say So" data-platform="win">
               <span class="dl-os">Windows</span><span class="dl-fmt mono">.zip</span><span class="dl-arrow">&#8595;</span>
             </a>
@@ -185,10 +182,7 @@
             <li><span>02</span> Real-time voicing inversion control</li>
             <li><span>03</span> Key mode — every note stays in scale automatically</li>
           </ul>
-          <div class="download-group">
-            <a class="download-btn" href="#" data-download="WASDaug" data-platform="mac">
-              <span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU — planned</span><span class="dl-arrow">&#8595;</span>
-            </a>
+          <div class="download-group single">
             <a class="download-btn" href="#" data-download="WASDaug" data-platform="win">
               <span class="dl-os">Windows</span><span class="dl-fmt mono">VST3</span><span class="dl-arrow">&#8595;</span>
             </a>
@@ -236,109 +230,16 @@
             <li><span>02</span> Color-coded lanes for when each instrument plays</li>
             <li><span>03</span> Runs locally, with no Python setup required</li>
           </ul>
-          <div class="download-group single">
-            <a class="download-btn" href="#" data-download="Break Down" data-platform="live">
-              <span class="dl-os">Ableton Live</span><span class="dl-fmt mono">Max for Live .amxd</span><span class="dl-arrow">&#8595;</span>
-            </a>
-          </div>
+          <p class="dl-soon mono">Download coming soon</p>
         </div>
       </article>
 
     </section>
 
-    <section class="build wrap fade-in" id="build">
-      <div class="section-head">
-        <div>
-          <span class="mono index">02 / LAB NOTES</span>
-          <h2>Every plugin here<br>was vibecoded.</h2>
-        </div>
-        <p>No months of boilerplate.<br>Just a clear idea and the right tools.</p>
-      </div>
-      <div class="build-intro">
-        <p>Every plugin here — KR-12, HH-44, WASDaug, the entire VOID ecosystem — was built by describing ideas to AI coding tools, not writing C++ by hand. Technical Debt is named after that process: fast experiments, strange ideas, useful messes, and the willingness to clean things up as they become real. The stack is JUCE + CMake + AI coding tools like Codex and Claude Code. You don't need to start as a C++ expert. Start with a sound, then iterate.</p>
-      </div>
-      <ol class="build-steps">
-        <li class="build-step">
-          <span class="step-num mono">01</span>
-          <div class="step-body">
-            <h3>Install the tools</h3>
-            <p>Download <a href="https://juce.com" target="_blank" rel="noopener">JUCE</a> and <a href="https://cmake.org" target="_blank" rel="noopener">CMake</a>. On Windows you'll also need Visual Studio Community (free). On Mac, Xcode. Clone the JUCE repo into a local folder — your CMakeLists will reference it.</p>
-            <pre><code>git clone https://github.com/juce-framework/JUCE.git C:\Dev\JUCE</code></pre>
-          </div>
-        </li>
-        <li class="build-step">
-          <span class="step-num mono">02</span>
-          <div class="step-body">
-            <h3>Describe your plugin</h3>
-            <p>Open <a href="https://claude.ai" target="_blank" rel="noopener">Claude Code or Codex</a> and describe what you want — plugin type, parameters, sound design intent. Be specific. <em>"Build a JUCE VST3 delay plugin with tape saturation, ping-pong mode, and a diffusion knob. Point JUCE_PATH at C:\Dev\JUCE."</em> Codex can output a compiled VST directly without you touching the source.</p>
-          </div>
-        </li>
-        <li class="build-step">
-          <span class="step-num mono">03</span>
-          <div class="step-body">
-            <h3>Set up the project folder</h3>
-            <p>Copy the generated source files into your dev folder. Make sure <code>CMakeLists.txt</code> points to your JUCE clone. For WASDaug and the VOID plugins this looked like:</p>
-            <pre><code>add_subdirectory(C:/Dev/JUCE juce)</code></pre>
-          </div>
-        </li>
-        <li class="build-step">
-          <span class="step-num mono">04</span>
-          <div class="step-body">
-            <h3>Build</h3>
-            <pre><code>cmake -B build
-cmake --build build --config Release</code></pre>
-            <p>The <code>.vst3</code> lands in <code>build/MyPlugin_artefacts/Release/VST3/</code>.</p>
-          </div>
-        </li>
-        <li class="build-step">
-          <span class="step-num mono">05</span>
-          <div class="step-body">
-            <h3>Load in your DAW</h3>
-            <p>Copy to your plugin folder and rescan. Windows: <code>C:\Program Files\Common Files\VST3\</code>. Mac: <code>/Library/Audio/Plug-Ins/VST3/</code>.</p>
-          </div>
-        </li>
-        <li class="build-step">
-          <span class="step-num mono">06</span>
-          <div class="step-body">
-            <h3>Iterate</h3>
-            <p>Describe what you want to change. The AI patches the files. Rebuild. That's the entire loop — and that's all that was used to build everything on this site.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="about fade-in" id="about">
-      <div class="wrap about-grid">
-        <div>
-          <span class="mono index">03 / ABOUT</span>
-          <h2>One person.<br>Zero lines<br>of code.</h2>
-        </div>
-        <div class="about-copy">
-          <p class="large">Technical Debt is my home for music software, experimental instruments, and whatever else escapes the project folder.</p>
-          <p>I'm designing, directing, and testing everything — and using AI to write the code. Not a single line here was typed by hand. The goal is simple: make the tools I actually want to use, and show that anyone can do the same. All plugins are free for personal and commercial music use.</p>
-          <div class="maker">
-            <span class="maker-mark">&gt;_</span>
-            <div><strong>Technical Debt</strong><small class="mono">INDEPENDENT AUDIO SOFTWARE &middot; EST. 2026</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="updates wrap" id="updates">
-      <span class="mono index">04 / UPDATES</span>
-      <div class="update-card">
-        <div>
-          <span class="mono">LOW-VOLUME MAILING LIST</span>
-          <h2>Hear about new builds,<br>not marketing campaigns.</h2>
-        </div>
-        <div class="mono" style="font-size:11px; letter-spacing:.2em; color:var(--teal); padding:20px 0;">COMING SOON</div>
-      </div>
-    </section>
-
     <section class="products legacy wrap fade-in" id="legacy">
       <div class="section-head">
         <div>
-          <span class="mono index">05.1 / LEGACY</span>
+          <span class="mono index">02.1 / LEGACY</span>
           <h2>Legacy</h2>
         </div>
         <p>Earlier experiments from the workbench.<br>Still here, no longer the focus.</p>
@@ -360,10 +261,7 @@ cmake --build build --config Release</code></pre>
             <li><span>02</span> Per-step probability, velocity, ratchet, accent, and glide</li>
             <li><span>03</span> MIDI export, WAV export, kit morphing, and audio-reactive visuals</li>
           </ul>
-          <div class="download-group">
-            <a class="download-btn" href="#" data-download="Dank Machine XT" data-platform="mac">
-              <span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU — planned</span><span class="dl-arrow">&#8595;</span>
-            </a>
+          <div class="download-group single">
             <a class="download-btn" href="#" data-download="Dank Machine XT" data-platform="win">
               <span class="dl-os">Windows</span><span class="dl-fmt mono">VST3</span><span class="dl-arrow">&#8595;</span>
             </a>
@@ -387,10 +285,7 @@ cmake --build build --config Release</code></pre>
             <li><span>02</span> Built-in modulation sequencer</li>
             <li><span>03</span> Saturation, movement, and controlled damage</li>
           </ul>
-          <div class="download-group">
-            <a class="download-btn" href="#" data-download="HH-44" data-platform="mac">
-              <span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU — planned</span><span class="dl-arrow">&#8595;</span>
-            </a>
+          <div class="download-group single">
             <a class="download-btn" href="#" data-download="HH-44" data-platform="win">
               <span class="dl-os">Windows</span><span class="dl-fmt mono">VST3</span><span class="dl-arrow">&#8595;</span>
             </a>
@@ -414,10 +309,7 @@ cmake --build build --config Release</code></pre>
             <li><span>02</span> Per-channel level, tune, decay, tone, and drive</li>
             <li><span>03</span> Eight pattern slots with swing and BPM control</li>
           </ul>
-          <div class="download-group">
-            <a class="download-btn" href="#" data-download="KR-12" data-platform="mac">
-              <span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU</span><span class="dl-arrow">&#8595;</span>
-            </a>
+          <div class="download-group single">
             <a class="download-btn" href="#" data-download="KR-12" data-platform="win">
               <span class="dl-os">Windows</span><span class="dl-fmt mono">VST3</span><span class="dl-arrow">&#8595;</span>
             </a>
@@ -441,10 +333,7 @@ cmake --build build --config Release</code></pre>
             <li><span>02</span> EQ, Gate, LFO, and Duck Input for full tail shaping</li>
             <li><span>03</span> Pitch Clean mode, chamber types, and saveable presets</li>
           </ul>
-          <div class="download-group">
-            <a class="download-btn" href="#" data-download="Tdbt CleanRoom" data-platform="mac">
-              <span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU — planned</span><span class="dl-arrow">&#8595;</span>
-            </a>
+          <div class="download-group single">
             <a class="download-btn" href="#" data-download="Tdbt CleanRoom" data-platform="win">
               <span class="dl-os">Windows</span><span class="dl-fmt mono">VST3</span><span class="dl-arrow">&#8595;</span>
             </a>
@@ -468,14 +357,7 @@ cmake --build build --config Release</code></pre>
             <li><span>02</span> Response variation: pitch, rhythm, inversion</li>
             <li><span>03</span> Controllable response delay and density</li>
           </ul>
-          <div class="download-group">
-            <a class="download-btn" href="#" data-download="Talk 2 Me" data-platform="mac">
-              <span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU — planned</span><span class="dl-arrow">&#8595;</span>
-            </a>
-            <a class="download-btn" href="#" data-download="Talk 2 Me" data-platform="win">
-              <span class="dl-os">Windows</span><span class="dl-fmt mono">VST3 — planned</span><span class="dl-arrow">&#8595;</span>
-            </a>
-          </div>
+          <p class="dl-soon mono">Download coming soon</p>
         </div>
       </article>
 
@@ -485,7 +367,7 @@ cmake --build build --config Release</code></pre>
       <div class="wrap">
         <div class="section-head void-head">
           <div>
-            <span class="mono index void-index">05.2 / LEGACY · VØID</span>
+            <span class="mono index void-index">02.2 / LEGACY · VØID</span>
             <h2>VOID PLUGIN SUITE</h2>
           </div>
           <p>Five free plugins for texture, ruin, and movement.<br>Effects and synthesis for sounds that misbehave beautifully.</p>
@@ -500,8 +382,7 @@ cmake --build build --config Release</code></pre>
               <span class="void-tag mono">SYNTHESIZER &mdash; FEATURED</span>
               <h3>QUASAR</h3>
               <p>Wavetable and granular hybrid with glitch sequencing. Synthesis that breaks on purpose — unstable, evolving, and deliberately strange.</p>
-              <div class="download-group">
-                <a class="download-btn" href="#" data-download="QUASAR" data-platform="mac"><span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU — planned</span><span class="dl-arrow">&#8595;</span></a>
+              <div class="download-group single">
                 <a class="download-btn" href="#" data-download="QUASAR" data-platform="win"><span class="dl-os">Windows</span><span class="dl-fmt mono">VST3</span><span class="dl-arrow">&#8595;</span></a>
               </div>
             </div>
@@ -515,8 +396,7 @@ cmake --build build --config Release</code></pre>
               <span class="void-tag mono">DELAY</span>
               <h3>CASCADE</h3>
               <p>Tape saturation, diffusion, and ping-pong echo engine. Smear time and let things bleed.</p>
-              <div class="download-group">
-                <a class="download-btn" href="#" data-download="CASCADE" data-platform="mac"><span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU — planned</span><span class="dl-arrow">&#8595;</span></a>
+              <div class="download-group single">
                 <a class="download-btn" href="#" data-download="CASCADE" data-platform="win"><span class="dl-os">Windows</span><span class="dl-fmt mono">VST3</span><span class="dl-arrow">&#8595;</span></a>
               </div>
             </div>
@@ -530,8 +410,7 @@ cmake --build build --config Release</code></pre>
               <span class="void-tag mono">REVERB</span>
               <h3>ABYSS</h3>
               <p>Algorithmic dark reverb with long tails and feedback modulation. Fall in and don't come back.</p>
-              <div class="download-group">
-                <a class="download-btn" href="#" data-download="ABYSS" data-platform="mac"><span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU — planned</span><span class="dl-arrow">&#8595;</span></a>
+              <div class="download-group single">
                 <a class="download-btn" href="#" data-download="ABYSS" data-platform="win"><span class="dl-os">Windows</span><span class="dl-fmt mono">VST3</span><span class="dl-arrow">&#8595;</span></a>
               </div>
             </div>
@@ -545,8 +424,7 @@ cmake --build build --config Release</code></pre>
               <span class="void-tag mono">DISTORTION</span>
               <h3>SHATTER</h3>
               <p>Spectral destruction, bitcrushing, and pitch mangling. For sounds that need to be broken.</p>
-              <div class="download-group">
-                <a class="download-btn" href="#" data-download="SHATTER" data-platform="mac"><span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU — planned</span><span class="dl-arrow">&#8595;</span></a>
+              <div class="download-group single">
                 <a class="download-btn" href="#" data-download="SHATTER" data-platform="win"><span class="dl-os">Windows</span><span class="dl-fmt mono">VST3</span><span class="dl-arrow">&#8595;</span></a>
               </div>
             </div>
@@ -560,8 +438,7 @@ cmake --build build --config Release</code></pre>
               <span class="void-tag mono">MODULATION</span>
               <h3>PARALLAX</h3>
               <p>Unstable chorus, flanger, and phaser with analog LFO drift. Movement that never repeats.</p>
-              <div class="download-group">
-                <a class="download-btn" href="#" data-download="PARALLAX" data-platform="mac"><span class="dl-os">Mac</span><span class="dl-fmt mono">VST3 / AU — planned</span><span class="dl-arrow">&#8595;</span></a>
+              <div class="download-group single">
                 <a class="download-btn" href="#" data-download="PARALLAX" data-platform="win"><span class="dl-os">Windows</span><span class="dl-fmt mono">VST3</span><span class="dl-arrow">&#8595;</span></a>
               </div>
             </div>
@@ -570,6 +447,43 @@ cmake --build build --config Release</code></pre>
         </div>
       </div>
     </section>
+
+    <section class="about fade-in" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <span class="mono index">03 / ABOUT</span>
+          <h2>One person.<br>Zero lines<br>of code.</h2>
+        </div>
+        <div class="about-copy">
+          <p class="large">Technical Debt is my home for music software, experimental instruments, and whatever else escapes the project folder.</p>
+          <p>I'm designing, directing, and testing everything — and using AI to write the code. Not a single line here was typed by hand. The goal is simple: make the tools I actually want to use, and show that anyone can do the same. All plugins are free for personal and commercial music use.</p>
+          <div class="maker">
+            <span class="maker-mark">&gt;_</span>
+            <div><strong>Technical Debt</strong><small class="mono">INDEPENDENT AUDIO SOFTWARE &middot; EST. 2026</small></div>
+          </div>
+          <div class="contact">
+            <span class="mono">GET IN TOUCH</span>
+            <div class="contact-links">
+              <a href="mailto:hello@techdebt.audio">Email <span>&#8599;</span></a>
+              <a href="https://www.instagram.com/technicaldebt/" target="_blank" rel="noopener">Instagram <span>&#8599;</span></a>
+            </div>
+            <a class="howto-link mono" href="how-to.html">How these plugins were made &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="updates wrap" id="updates">
+      <span class="mono index">04 / UPDATES</span>
+      <div class="update-card">
+        <div>
+          <span class="mono">LOW-VOLUME MAILING LIST</span>
+          <h2>Hear about new builds,<br>not marketing campaigns.</h2>
+        </div>
+        <div class="mono" style="font-size:11px; letter-spacing:.2em; color:var(--teal); padding:20px 0;">COMING SOON</div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -586,16 +500,16 @@ cmake --build build --config Release</code></pre>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="#instruments">Instruments</a>
-        <a href="#build">Lab Notes</a>
-        <a href="#about">About</a>
-        <a href="#updates">Updates</a>
         <a href="#legacy">Legacy</a>
+        <a href="#about">About</a>
+        <a href="how-to.html">How to</a>
+        <a href="#updates">Updates</a>
       </nav>
       <div class="footer-socials">
         <span class="mono">FIND US</span>
         <div class="social-links">
-          <a href="#" aria-label="GitHub">GitHub</a>
-          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="https://github.com/cjdanoy/technical-debt" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          <a href="https://www.instagram.com/technicaldebt/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
           <a href="#" aria-label="SoundCloud">SoundCloud</a>
         </div>
         <span class="mono footer-copy">INDEPENDENT &middot; FREE &amp; OPEN SOURCE &middot; EST. 2026</span>

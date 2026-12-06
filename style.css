@@ -264,3 +264,16 @@ dialog > small { color: var(--dim); font-size: 9px; }
 .product-image.product-image-device { display: grid; place-items: center; }
 .product-image.product-image-device img { position: relative; inset: auto; width: 78%; height: auto; object-fit: contain; filter: none; box-shadow: 0 24px 70px rgba(0,0,0,.55); }
 
+.dl-soon { margin: auto 0 0; padding: 14px 0; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); border-top: 1px solid var(--border); }
+.cta-buttons.single, .plugin-downloads.single { grid-template-columns: 1fr; }
+
+/* About: contact + how-to link */
+.contact { margin-top: 40px; padding-top: 25px; border-top: 1px solid var(--border); display: grid; gap: 16px; }
+.contact > span { font-size: 9px; letter-spacing: .14em; color: var(--dim); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-links a { padding: 12px 18px; border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 12px; font-weight: 800; transition: .2s; }
+.contact-links a:hover { color: var(--bg); background: var(--teal); border-color: var(--teal); }
+.howto-link { justify-self: start; font-size: 10px; letter-spacing: .1em; color: #ff5a1f; text-decoration: none; }
+.howto-link:hover { text-decoration: underline; }
+/* How-to page */
+.howto-page { padding-top: 72px; }
