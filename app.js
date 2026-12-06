@@ -46,6 +46,9 @@ const downloads = {
   "Link Click": {
     live: "https://github.com/cjdanoy/technical-debt/releases/download/LinkClick/Link.Click.v2.0.4.amxd",
   },
+  "Break Down": {
+    live: "https://github.com/cjdanoy/technical-debt/releases/download/BreakDown/Break-Down-v0.9.2.zip",
+  },
   "Tdbt CleanRoom": {
     win: "https://github.com/cjdanoy/technical-debt/releases/download/Tdbt_CleanRoom/Tdbt.CleanRoom.vst3",
   },
