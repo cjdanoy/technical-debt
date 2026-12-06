@@ -43,6 +43,9 @@ const downloads = {
   "QUASAR": {
     win: "https://github.com/cjdanoy/technical-debt/releases/download/QUASAR/QUASAR.vst3",
   },
+  "Link Click": {
+    live: "https://github.com/cjdanoy/technical-debt/releases/download/LinkClick/Link.Click.v2.0.4.amxd",
+  },
   "Tdbt CleanRoom": {
     win: "https://github.com/cjdanoy/technical-debt/releases/download/Tdbt_CleanRoom/Tdbt.CleanRoom.vst3",
   },
