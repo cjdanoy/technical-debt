@@ -136,10 +136,10 @@ function updateActiveNav() {
 window.addEventListener("scroll", updateActiveNav, { passive: true });
 updateActiveNav();
 
-document.querySelector(".close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+document.querySelector(".close")?.addEventListener("click", () => dialog.close());
+dialog?.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
 
-document.querySelector("#interest-form").addEventListener("submit", event => {
+document.querySelector("#interest-form")?.addEventListener("submit", event => {
   event.preventDefault();
   const email = document.querySelector("#interest-email").value.trim();
   localStorage.setItem(`technical-debt-${selectedProduct}`, email);
@@ -148,10 +148,24 @@ document.querySelector("#interest-form").addEventListener("submit", event => {
   showToast(`You're following ${selectedProduct}.`);
 });
 
-document.querySelector("#signup-form").addEventListener("submit", event => {
+document.querySelector("#signup-form")?.addEventListener("submit", event => {
   event.preventDefault();
   const email = document.querySelector("#email").value.trim();
   localStorage.setItem("technical-debt-mailing-list", email);
   event.target.reset();
   showToast("You're on the list. Thanks for listening.");
+});
+
+// ── Hero faceplate: keys update the screen ──
+const teKeys = document.querySelectorAll(".te-key");
+const teSteps = document.querySelectorAll(".te-steps i");
+teKeys.forEach((key, i) => {
+  key.addEventListener("mouseenter", () => {
+    teKeys.forEach(k => k.classList.remove("active"));
+    key.classList.add("active");
+    document.getElementById("te-code").textContent = key.dataset.code;
+    document.getElementById("te-name").textContent = key.dataset.name;
+    document.getElementById("te-type").textContent = key.dataset.type;
+    teSteps.forEach((s, j) => s.classList.toggle("on", j <= i * 2 + 1 && j >= i * 2));
+  });
 });

@@ -263,3 +263,49 @@ dialog > small { color: var(--dim); font-size: 9px; }
 /* Small device screenshots (Max for Live) */
 .product-image.product-image-device { display: grid; place-items: center; }
 .product-image.product-image-device img { position: relative; inset: auto; width: 78%; height: auto; object-fit: contain; filter: none; box-shadow: 0 24px 70px rgba(0,0,0,.55); }
+
+/* ── Hero: hardware faceplate ── */
+.te-hero { padding-top: 44px; padding-bottom: 70px; --te-panel: #e4e3de; --te-ink: #141414; --te-grey: #8c8c87; --te-key: #cfcdc7; --te-org: #ff5a1f; }
+.te-panel { background: var(--te-panel); color: var(--te-ink); border-radius: 22px; padding: 26px 34px 24px; box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.6); }
+.te-top, .te-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 10px; letter-spacing: .08em; color: var(--te-grey); }
+.te-top { padding-bottom: 18px; border-bottom: 2px solid var(--te-ink); }
+.te-power { display: flex; align-items: center; gap: 8px; color: var(--te-ink); }
+.te-power i { width: 10px; height: 10px; border-radius: 50%; background: var(--te-org); box-shadow: 0 0 10px rgba(255,90,31,.7); animation: te-pulse 2.4s ease-in-out infinite; }
+@keyframes te-pulse { 50% { opacity: .45; } }
+.te-main { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; padding: 46px 0 40px; }
+.te-title h1 { margin: 0; font-size: clamp(64px, 9vw, 138px); line-height: .84; letter-spacing: -.07em; font-weight: 800; text-transform: lowercase; color: var(--te-ink); }
+.te-title h1 b { color: var(--te-org); }
+.te-title p { margin: 28px 0 0; font-family: "DM Mono", monospace; font-size: 12px; line-height: 1.8; color: #55554f; }
+.te-device { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "screen knobs" "keys keys"; gap: 14px; }
+.te-screen { grid-area: screen; background: #111; border-radius: 12px; padding: 16px 18px 14px; color: #8c8c87; min-height: 150px; display: flex; flex-direction: column; }
+.te-screen-top { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .1em; }
+.te-screen-name { margin-top: auto; font-size: 38px; font-weight: 800; letter-spacing: -.05em; color: var(--te-org); line-height: 1; }
+.te-screen-type { margin-top: 6px; font-size: 10px; letter-spacing: .1em; }
+.te-steps { display: flex; gap: 6px; margin-top: 14px; }
+.te-steps i { flex: 1; height: 5px; border-radius: 3px; background: #333; }
+.te-steps i.on { background: #f4f4f0; }
+.te-knobs { grid-area: knobs; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.te-knobs div { display: flex; align-items: center; gap: 10px; }
+.te-knobs em { font-style: normal; font-size: 9px; color: var(--te-grey); width: 34px; }
+.te-knob { position: relative; width: 38px; height: 38px; border-radius: 50%; background: var(--te-key); border: 2px solid var(--te-ink); transform: rotate(var(--r)); }
+.te-knob::after { content: ''; position: absolute; left: 50%; top: 4px; width: 3px; height: 12px; margin-left: -1.5px; border-radius: 2px; background: var(--te-ink); }
+.te-knob.orange { background: var(--te-org); }
+.te-keys { grid-area: keys; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.te-key { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 78px; padding: 10px 12px; border-radius: 10px; background: var(--te-key); color: var(--te-ink); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: -.02em; box-shadow: 0 3px 0 #a9a7a0; transition: transform .08s, box-shadow .08s, background .15s; }
+.te-key span { font-size: 9px; font-weight: 400; color: #55554f; }
+.te-key:hover, .te-key.active { background: var(--te-org); }
+.te-key:hover span, .te-key.active span { color: var(--te-ink); }
+.te-key:active { transform: translateY(3px); box-shadow: 0 0 0 #a9a7a0; }
+.te-bottom { padding-top: 16px; border-top: 1px solid #c4c2bc; }
+.te-bottom a { color: var(--te-ink); text-decoration: none; }
+.te-bottom a b { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 6px; border-radius: 50%; background: var(--te-ink); color: var(--te-panel); }
+@media (max-width: 900px) {
+  .te-main { grid-template-columns: 1fr; gap: 36px; padding: 34px 0 30px; }
+  .te-top span:nth-child(3) { display: none; }
+}
+@media (max-width: 560px) {
+  .te-panel { padding: 20px 18px; border-radius: 16px; }
+  .te-keys { grid-template-columns: repeat(2, 1fr); }
+  .te-device { grid-template-columns: 1fr; grid-template-areas: "screen" "keys"; }
+  .te-knobs { display: none; }
+}
