@@ -14,7 +14,7 @@ function showToast(message) {
 // The data-download attribute holds the product name, data-platform is "mac" or "win"
 const downloads = {
   "WASDaug": {
-    win: "https://github.com/cjdanoy/technical-debt/releases/download/vst/Keydence.vst3",
+    win: "https://github.com/cjdanoy/technical-debt/releases/download/vst/WASDaug.vst3",
   },
 };
 

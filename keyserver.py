@@ -8,7 +8,7 @@ Install deps once:
 Run:
     python keyserver.py
 
-Then open keydence-demo.html in Chrome as an OBS Browser Source.
+Then open wasdaug-demo.html in Chrome as an OBS Browser Source.
 """
 
 import asyncio
@@ -137,7 +137,7 @@ async def handler(ws):
 
 async def main():
     print('WASDaug Key Server running on ws://localhost:8766')
-    print('Open keydence-demo.html in Chrome / OBS Browser Source')
+    print('Open wasdaug-demo.html in Chrome / OBS Browser Source')
     print('Press Ctrl+C to stop\n')
     async with websockets.serve(handler, 'localhost', 8766):
         await asyncio.Future()  # run forever

@@ -17,7 +17,7 @@ synth, piano, or sampler after it (see "Routing" below).
 --------------------------------------------------------
  INSTALL  (Windows, VST3)
 --------------------------------------------------------
-1. Copy "Keydence.vst3" into your VST3 folder:
+1. Copy "WASDaug.vst3" into your VST3 folder:
       C:\Program Files\Common Files\VST3
    (or your user VST3 folder if you keep plugins there)
 
