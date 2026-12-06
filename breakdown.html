@@ -7,7 +7,7 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="favicon.png">
-  <meta name="description" content="Break Down — a free Max for Live device that maps any song into a color-coded Ableton arrangement, by Technical Debt.">
+  <meta name="description" content="Break Down — see how any song is built, right inside Ableton Live. A free Max for Live device by Technical Debt.">
   <title>Break Down — Technical Debt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -435,6 +435,15 @@
     .device-section p { color:var(--muted); font-size:15px; line-height:1.7; margin:0 0 14px; }
     .plugin-downloads.single, .cta-buttons.single { grid-template-columns:1fr; }
     @media (max-width: 900px) { .device-grid { grid-template-columns:1fr; } }
+
+    .device-section ul, .bd-list { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .device-section h3 { margin: 22px 0 8px; font-family: "DM Mono", monospace; font-size: 9px; letter-spacing: .14em; color: var(--teal); font-weight: 500; }
+    .bd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 1px; }
+    .bd-two > div { background: var(--surface); padding: 32px 28px; }
+    .bd-two h3 { margin: 0 0 10px; font-size: 18px; letter-spacing: -.03em; color: var(--text); }
+    .bd-two p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+    .bd-note p { font-size: 13px; line-height: 1.7; color: var(--muted); margin: 0 0 14px; }
+    @media (max-width: 900px) { .bd-two { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -467,10 +476,10 @@
           <div class="plugin-id mono">TD-009</div>
           <h1>Break Down</h1>
           <p class="plugin-type">MAX FOR LIVE DEVICE · ARRANGEMENT MAPPER</p>
-          <p class="plugin-tagline">Drop in a song and Break Down maps it out in your Ableton arrangement: sections laid out and labelled, and color-coded tracks showing where each instrument comes in and drops out. A reference stencil for any track, from house to garage rock.</p>
+          <p class="plugin-tagline">See how any song is built, right inside Ableton Live.</p>
           <div class="plugin-status-row">
             <span class="status mono"><i></i> IN DEVELOPMENT</span>
-            <span class="plugin-version mono">V0.8.0 BETA &mdash; ABLETON LIVE ONLY</span>
+            <span class="plugin-version mono">V0.8.0 BETA &mdash; WINDOWS &middot; ABLETON LIVE ONLY</span>
           </div>
           <p class="dl-soon mono">Download coming soon</p>
         </div>
@@ -481,90 +490,76 @@
       <div class="device-grid">
         <div class="device-frame"><img src="assets/Break Down device.png" alt="Break Down Max for Live device in Ableton Live"></div>
         <div>
-          <span class="mono index">THE DEVICE</span>
-          <h2>Drop a song. Hit Map It.</h2>
-          <p>Break Down lives on a track in your set. Drop a WAV, AIFF, FLAC, MP3 or OGG onto it, choose your options, and press Map It. It lays the song out in your arrangement as a color-coded map you can build against.</p><p>The analysis runs on your own machine, with nothing to set up in Python.</p>
+          <span class="mono index">WHAT YOU GET</span>
+          <h2>Drop in a song.<br>Click Map It.</h2>
+          <p>In a few minutes, Break Down lays out the whole song in your Live set:</p>
+          <ul>
+            <li>Tempo and time signature set to match the song</li>
+            <li>Locators for every section: Intro, Verse, Chorus, Bridge, Outro</li>
+            <li>A colored track for each instrument (drums, bass, guitar, keys, vocals) with clips showing exactly where it plays</li>
+            <li>The original song lined up on the grid underneath, so you can follow along</li>
+          </ul>
+          <h3>OPTIONAL EXTRAS</h3>
+          <ul>
+            <li><strong>Stem audio:</strong> each instrument on its own audio track</li>
+            <li><strong>MIDI notes:</strong> drums, bass, chords and melodies turned into MIDI you can play with your own sounds</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="features-section wrap">
-      <span class="mono index">FEATURES</span>
-      <h2>What it does</h2>
+      <span class="mono index">HOW IT WORKS</span>
+      <h2>Listen. Understand. Build.</h2>
       <div class="features-grid">
-
         <div class="feature-card">
           <span class="feature-num mono">01</span>
-          <h3>Section detection</h3>
-          <p>Finds the song's structure, like intro, verse, chorus and bridge, and lays it out in your arrangement.</p>
+          <h3>Listen</h3>
+          <p>AI separates the song into instruments and finds every beat and bar.</p>
         </div>
-
         <div class="feature-card">
           <span class="feature-num mono">02</span>
-          <h3>Instrument lanes</h3>
-          <p>Color-coded tracks show where each instrument comes in and where it drops out.</p>
+          <h3>Understand</h3>
+          <p>It works out where each section starts and what it is, and when each instrument comes in and out.</p>
         </div>
-
         <div class="feature-card">
           <span class="feature-num mono">03</span>
-          <h3>Guitar &amp; keys</h3>
-          <p>An option to map guitar and keys parts as well as the core instruments.</p>
+          <h3>Build</h3>
+          <p>It creates the tracks, clips and locators in your set as one step. Don't like it? Ctrl+Z undoes it.</p>
         </div>
-
-        <div class="feature-card">
-          <span class="feature-num mono">04</span>
-          <h3>Warp to grid</h3>
-          <p>Lines the map up with Live's grid so it matches your project tempo.</p>
+      </div>
+      <div class="bd-two">
+        <div>
+          <h3>Why use it</h3>
+          <p>Learn how your favorite songs are put together, study an arrangement before writing your own, practice along with isolated parts, or start a track from a ready-made structure.</p>
         </div>
-
-        <div class="feature-card">
-          <span class="feature-num mono">05</span>
-          <h3>Stem audio and MIDI notes</h3>
-          <p>Optional extras: put the audio stems on the map, or MIDI notes to work from.</p>
+        <div>
+          <h3>Private by design</h3>
+          <p>Everything runs on your computer. Your music is never uploaded.</p>
         </div>
-
-        <div class="feature-card">
-          <span class="feature-num mono">06</span>
-          <h3>Runs locally</h3>
-          <p>The analysis runs on your own computer. There's no Python setup and nothing is uploaded.</p>
-        </div>
-
       </div>
     </section>
 
     <section class="specs-section wrap">
       <div class="specs-inner">
         <div>
-          <span class="mono index">SPECS</span>
-          <h2>Technical details</h2>
+          <span class="mono index">REQUIREMENTS</span>
+          <h2>What you need</h2>
           <table class="spec-table">
-            <tr><td>TYPE</td><td>Max for Live device</td></tr>
-            <tr><td>HOST</td><td>Ableton Live only</td></tr>
-            <tr><td>REQUIRES</td><td>Live Suite, or Live Standard with Max for Live</td></tr>
+            <tr><td>SYSTEM</td><td>Windows 10 or 11 (64-bit)</td></tr>
+            <tr><td>HOST</td><td>Ableton Live 12.1.10 or newer, with Max for Live (included in Suite)</td></tr>
+            <tr><td>DISK</td><td>About 1 GB, plus 4 GB for the optional Section AI</td></tr>
+            <tr><td>SPEED</td><td>A few minutes per song (it runs on your CPU)</td></tr>
             <tr><td>INPUT</td><td>WAV, AIFF, FLAC, MP3, OGG</td></tr>
-            <tr><td>FORMAT</td><td>.amxd</td></tr>
             <tr><td>VERSION</td><td>0.8.0 beta</td></tr>
             <tr><td>LICENSE</td><td>Free — personal &amp; commercial use</td></tr>
-            
           </table>
         </div>
-        <div>
-          <span class="mono index">SETUP</span>
-          <h2>Getting started</h2>
-          <div class="changelog">
-            <div class="changelog-entry">
-              <div class="changelog-version"><strong>01</strong><span>INSTALL</span></div>
-              <ul><li>Drag the .amxd onto a track in Live, or save it to your User Library.</li></ul>
-            </div>
-            <div class="changelog-entry">
-              <div class="changelog-version"><strong>02</strong><span>DROP</span></div>
-              <ul><li>Drop a song file onto the device and choose your options.</li></ul>
-            </div>
-            <div class="changelog-entry">
-              <div class="changelog-version"><strong>03</strong><span>MAP</span></div>
-              <ul><li>Press Map It and the arrangement fills in.</li></ul>
-            </div>
-          </div>
+        <div class="bd-note">
+          <span class="mono index">GOOD TO KNOW</span>
+          <h2>A strong start</h2>
+          <p>Break Down gives you a strong starting map, not a perfect one. Section names and MIDI may need a quick touch-up, especially on busy or heavily distorted mixes.</p>
+          <p>Break Down is made by Technical Debt. Built with open-source tools including HT-Demucs, SCNet, Beat This! and Basic Pitch. Full credits are included with the download.</p>
         </div>
       </div>
     </section>
@@ -572,11 +567,10 @@
     <div class="cta-strip">
       <div class="wrap">
         <h2>Coming soon</h2>
-        <p>No license key. No sign-up. Drop a song and map it.</p>
-        <p class="dl-soon mono">Download coming soon</p>
+        <p>Free. No license key. No sign-up. Drop a song and map it.</p>
+        <p class="dl-soon mono" style="border:0">Download coming soon</p>
       </div>
     </div>
-
   </main>
 
   <footer>
