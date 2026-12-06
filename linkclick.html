@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5fe0d4">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="description" content="Link Click — a free Max for Live metronome and count-in for Ableton Link, by Technical Debt.">
+  <title>Link Click — Technical Debt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Plugin page specific ── */
+    .plugin-hero {
+      padding-top: 72px;
+      padding-bottom: 80px;
+      border-bottom: 1px solid var(--border);
+    }
+    .plugin-hero-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .plugin-screenshot {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #080a10;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .plugin-screenshot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+    .plugin-screenshot-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      padding: 6px 10px;
+      background: rgba(13,13,16,.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      font-family: "DM Mono", monospace;
+      font-size: 8px;
+      letter-spacing: .12em;
+      color: var(--teal);
+    }
+    .plugin-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .plugin-id {
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .13em;
+    }
+    .plugin-hero h1 {
+      margin: 0;
+      font-size: 80px;
+      line-height: .88;
+      letter-spacing: -.08em;
+      color: var(--text);
+    }
+    .plugin-type {
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .14em;
+      color: var(--teal);
+    }
+    .plugin-tagline {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 400px;
+    }
+    .plugin-status-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .plugin-status-row .status {
+      position: static;
+      padding: 6px 10px;
+      background: rgba(95,224,212,.08);
+      border: 1px solid rgba(95,224,212,.2);
+      color: var(--teal);
+    }
+    .plugin-version {
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .1em;
+    }
+    .plugin-downloads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .plugin-downloads .download-btn {
+      padding: 16px 18px;
+    }
+
+    /* ── Media section ── */
+    .media-section {
+      padding-block: 100px;
+      border-bottom: 1px solid var(--border);
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .video-block h2 {
+      margin: 0 0 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--muted);
+    }
+    .video-embed {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #080a10;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--dim);
+    }
+    .video-placeholder .play-icon {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      color: var(--teal);
+    }
+    .video-placeholder p {
+      margin: 0;
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .12em;
+    }
+    .audio-block h2 {
+      margin: 0 0 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--muted);
+    }
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .demo-track {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color .15s;
+    }
+    .demo-track:hover { border-color: var(--teal); }
+    .demo-track.active { border-color: var(--teal); background: rgba(95,224,212,.06); }
+    .demo-play {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--teal);
+      flex-shrink: 0;
+      transition: .15s;
+    }
+    .demo-track.active .demo-play,
+    .demo-track:hover .demo-play {
+      background: var(--teal);
+      color: var(--bg);
+      border-color: var(--teal);
+    }
+    .demo-info { flex: 1; min-width: 0; }
+    .demo-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .demo-desc {
+      display: block;
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .08em;
+      margin-top: 2px;
+    }
+    .demo-duration {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      color: var(--dim);
+      flex-shrink: 0;
+    }
+    .audio-player-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .audio-player-bar.visible { display: block; }
+    .audio-player-bar audio {
+      width: 100%;
+      height: 32px;
+      accent-color: var(--teal);
+    }
+    .audio-player-label {
+      font-family: "DM Mono", monospace;
+      font-size: 8px;
+      letter-spacing: .1em;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    /* ── Features ── */
+    .features-section {
+      padding-block: 100px;
+      border-bottom: 1px solid var(--border);
+    }
+    .features-section h2 {
+      margin: 12px 0 56px;
+      font-size: 42px;
+      letter-spacing: -.05em;
+      color: var(--text);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .feature-card {
+      padding: 32px 28px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .feature-num {
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .13em;
+      color: var(--teal);
+    }
+    .feature-card h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -.03em;
+      color: var(--text);
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* ── Specs ── */
+    .specs-section {
+      padding-block: 100px;
+    }
+    .specs-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+    .specs-section h2 {
+      margin: 12px 0 36px;
+      font-size: 42px;
+      letter-spacing: -.05em;
+      color: var(--text);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .spec-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table td {
+      padding: 13px 0;
+      font-size: 13px;
+    }
+    .spec-table td:first-child {
+      color: var(--dim);
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .1em;
+      width: 140px;
+      padding-right: 20px;
+    }
+    .spec-table td:last-child { color: var(--text); }
+    .changelog { display: flex; flex-direction: column; gap: 0; }
+    .changelog-entry {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .changelog-entry:first-child { border-top: 1px solid var(--border); }
+    .changelog-version {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .changelog-version strong {
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      color: var(--teal);
+    }
+    .changelog-version span {
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .1em;
+    }
+    .changelog-entry ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .changelog-entry li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── Back nav ── */
+    .back-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .back-nav:hover { color: var(--teal); }
+    .back-nav span { font-size: 14px; }
+
+    /* ── CTA strip ── */
+    .cta-strip {
+      padding-block: 80px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .cta-strip h2 {
+      margin: 0 0 8px;
+      font-size: 42px;
+      letter-spacing: -.05em;
+      color: var(--text);
+    }
+    .cta-strip p {
+      margin: 0 0 32px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .cta-buttons {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cta-buttons .download-btn {
+      min-width: 200px;
+    }
+
+    @media (max-width: 900px) {
+      .plugin-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .media-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .specs-inner { grid-template-columns: 1fr; gap: 60px; }
+    }
+    @media (max-width: 620px) {
+      .plugin-hero h1 { font-size: 60px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .plugin-downloads { grid-template-columns: 1fr; }
+    }
+
+    .plugin-screenshot.device { display:grid; place-items:center; padding:48px; }
+    .plugin-screenshot.device img { width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .plugin-screenshot.device .plugin-screenshot-badge { top:16px; bottom:auto; }
+    .device-section { padding-block: 100px; border-bottom: 1px solid var(--border); }
+    .device-grid { display:grid; grid-template-columns: 1.2fr .8fr; gap:56px; align-items:center; }
+    .device-frame { background:#080a10; border:1px solid var(--border); padding:56px; display:grid; place-items:center; }
+    .device-frame img { width:100%; max-width:720px; height:auto; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .device-section h2 { margin:12px 0 20px; font-size:42px; letter-spacing:-.05em; color:var(--text); }
+    .device-section p { color:var(--muted); font-size:15px; line-height:1.7; margin:0 0 14px; }
+    .plugin-downloads.single, .cta-buttons.single { grid-template-columns:1fr; }
+    @media (max-width: 900px) { .device-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header>
+    <a class="logo" href="index.html" aria-label="Technical Debt home">
+      <span class="logo-icon">
+        <span class="glyph">&gt;_</span>
+        <span class="accent-bar"></span>
+      </span>
+      <span>TECHNICAL<br>DEBT</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#instruments">Instruments</a>
+      <a href="index.html#legacy">Legacy</a>
+      <a href="index.html#build">Lab Notes</a>
+      <a href="index.html#about">About</a>
+    </nav>
+    <a class="back-nav" href="index.html"><span>&#8592;</span> All plugins</a>
+  </header>
+
+  <main>
+
+    <section class="plugin-hero wrap">
+      <div class="plugin-hero-inner">
+        <div class="plugin-screenshot device">
+          <img src="assets/Link Click device.png" alt="Link Click Max for Live device">
+          <span class="plugin-screenshot-badge mono">MAX FOR LIVE DEVICE</span>
+        </div>
+        <div class="plugin-meta">
+          <div class="plugin-id mono">TD-008</div>
+          <h1>Link Click</h1>
+          <p class="plugin-type">MAX FOR LIVE DEVICE · LINK METRONOME</p>
+          <p class="plugin-tagline">A metronome and count-in that actually works with Ableton Link. Live greys out count-in once Link is on, and its click stops with the transport. Link Click stays locked to the Link session either way, so everyone on the network counts in together.</p>
+          <div class="plugin-status-row">
+            <span class="status mono"><i></i> COMING SOON</span>
+            <span class="plugin-version mono">V2.0.4 &mdash; ABLETON LIVE ONLY</span>
+          </div>
+          <div class="plugin-downloads single">
+            <a class="download-btn" href="#" data-download="Link Click" data-platform="live">
+              <span class="dl-os">Ableton Live</span><span class="dl-fmt mono">Max for Live .amxd</span><span class="dl-arrow">&#8595;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section wrap">
+      <span class="mono index">FEATURES</span>
+      <h2>What it does</h2>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <span class="feature-num mono">01</span>
+          <h3>Locked to Link</h3>
+          <p>Clicks in phase with the Link session even while Live's transport is stopped, so you can count in with other players and apps.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-num mono">02</span>
+          <h3>Auto-sync</h3>
+          <p>Measures Live's latency against Link while you play and stores the offset. A trim knob is there if you ever want to nudge it by hand.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-num mono">03</span>
+          <h3>Follows the time signature</h3>
+          <p>Reads Live's time signature and snaps the downbeat to the song position. The screen shows the BPM, the meter and lights for each beat.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-num mono">04</span>
+          <h3>Always or count-in</h3>
+          <p>Play mode runs the click all the time, or only for the count-in before you record.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-num mono">05</span>
+          <h3>Cue-friendly output</h3>
+          <p>Mix keeps your track audio with the click on top. Click only outputs just the click, for routing to a headphone cue.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-num mono">06</span>
+          <h3>Three sounds</h3>
+          <p>Choose beep, wood or tick, set the level, and turn on the flash if you want a visual beat as well.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="specs-section wrap">
+      <div class="specs-inner">
+        <div>
+          <span class="mono index">SPECS</span>
+          <h2>Technical details</h2>
+          <table class="spec-table">
+            <tr><td>TYPE</td><td>Max for Live audio effect</td></tr>
+            <tr><td>HOST</td><td>Ableton Live only</td></tr>
+            <tr><td>REQUIRES</td><td>Live Suite, or Live Standard with Max for Live</td></tr>
+            <tr><td>ALSO NEEDS</td><td>Cycling '74 Link package for Max</td></tr>
+            <tr><td>FORMAT</td><td>.amxd</td></tr>
+            <tr><td>VERSION</td><td>2.0.4</td></tr>
+            <tr><td>LICENSE</td><td>Free — personal &amp; commercial use</td></tr>
+            
+          </table>
+        </div>
+        <div>
+          <span class="mono index">SETUP</span>
+          <h2>Getting started</h2>
+          <div class="changelog">
+            <div class="changelog-entry">
+              <div class="changelog-version"><strong>01</strong><span>INSTALL</span></div>
+              <ul><li>Drag the .amxd onto any audio track in Live, or save it to your User Library.</li></ul>
+            </div>
+            <div class="changelog-entry">
+              <div class="changelog-version"><strong>02</strong><span>LINK</span></div>
+              <ul><li>Turn on Link in Live and join the session.</li></ul>
+            </div>
+            <div class="changelog-entry">
+              <div class="changelog-version"><strong>03</strong><span>SYNC</span></div>
+              <ul><li>Press play once in each new set so it can calibrate.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-strip">
+      <div class="wrap">
+        <h2>Free download</h2>
+        <p>No license key. No sign-up. Drop it on a track and count in.</p>
+        <div class="cta-buttons">
+          <a class="download-btn" href="#" data-download="Link Click" data-platform="live">
+              <span class="dl-os">Ableton Live</span><span class="dl-fmt mono">Max for Live .amxd</span><span class="dl-arrow">&#8595;</span>
+            </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <a class="logo" href="index.html" aria-label="Technical Debt home">
+          <span class="logo-icon">
+            <span class="glyph">&gt;_</span>
+            <span class="accent-bar"></span>
+          </span>
+          <span>TECHNICAL<br>DEBT</span>
+        </a>
+        <p>Free instruments for unfinished ideas.<br>All plugins free for personal &amp; commercial use.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html#instruments">Instruments</a>
+        <a href="index.html#legacy">Legacy</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#updates">Updates</a>
+      </nav>
+      <div class="footer-socials">
+        <span class="mono">FIND US</span>
+        <div class="social-links">
+          <a href="#" aria-label="GitHub">GitHub</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="SoundCloud">SoundCloud</a>
+        </div>
+        <span class="mono footer-copy">INDEPENDENT &middot; FREE &amp; OPEN SOURCE &middot; EST. 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const downloads = {
+      "Link Click": {
+        // live: "https://github.com/cjdanoy/technical-debt/releases/download/...",
+      },
+    };
+    const toast = document.querySelector("#toast");
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+    document.querySelectorAll("[data-download]").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        const files = downloads[link.dataset.download];
+        if (files && files[link.dataset.platform]) {
+          window.location.href = files[link.dataset.platform];
+        } else {
+          showToast(`${link.dataset.download} for Ableton Live — coming soon.`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
