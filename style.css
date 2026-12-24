@@ -75,9 +75,8 @@ header { height: 92px; max-width: 1320px; margin: auto; padding: 0 32px; display
 .logo-icon .glyph { font-family: "Courier New", monospace; font-size: 13px; font-weight: 800; color: var(--teal); line-height: 1; }
 .logo-icon .accent-bar { display: none; }
 nav { display: flex; gap: 40px; }
-nav a, .header-link { font-size: 12px; font-weight: 700; text-decoration: none; color: var(--muted); transition: color .15s; }
-nav a:hover, .header-link:hover { color: var(--teal); }
-.header-link { padding-bottom: 4px; border-bottom: 1px solid var(--border); color: var(--text); }
+nav a { font-size: 12px; font-weight: 700; text-decoration: none; color: var(--muted); transition: color .15s; }
+nav a:hover { color: var(--teal); }
 
 .hero { min-height: 680px; position: relative; padding-top: 85px; }
 .hero-tag { display: flex; align-items: center; gap: 10px; font-size: 9px; letter-spacing: .15em; color: var(--muted); }
@@ -236,7 +235,6 @@ dialog > small { color: var(--dim); font-size: 9px; }
 @media (max-width: 620px) {
   .wrap { width: calc(100% - 30px); }
   header { height: 75px; padding: 0 15px; }
-  .header-link { font-size: 10px; }
   .hero { min-height: 570px; padding-top: 65px; }
   .hero h1 { font-size: 58px; }
   .signal { display: none; }
