@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="bones/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="bones/favicon.png">
+  <meta name="theme-color" content="#5fe0d4">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
   <meta name="description" content="Technical Debt. Make the plugin you always needed.">
   <title>Technical Debt - Free software for unfinished ideas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="bones/bones.css">
 </head>
 <body>
   <div class="grain"></div>
@@ -34,19 +34,45 @@
   </header>
 
   <main id="top">
-    <section class="hx wrap">
-      <div class="hx-top">
-        <div class="hx-title"><h1>technical<br>debt</h1></div>
-        <div class="hx-hand"><canvas id="hand" width="260" height="230" role="img" aria-label="A skeleton hand that plays the beat maker below"></canvas></div>
+    <section class="hx-seq wrap">
+      <div class="hx-head">
+        <h1>technical<br>debt<span>.</span></h1>
       </div>
-      <div class="hx-transport">
-        <button id="hx-play" aria-label="Play">PLAY</button>
-        <span class="hx-bpm"><span>bpm</span><button id="hx-down" aria-label="Slower">−</button><b id="hx-bpm">120</b><button id="hx-up" aria-label="Faster">+</button></span>
-        <span id="hx-step">01 / 16</span>
-        <span class="hx-tools"><button id="hx-rand">random</button><button id="hx-clear">clear</button></span>
+      <div class="hx-machine">
+        <div class="hx-transport mono">
+          <button id="hx-play" aria-label="Play">▶</button>
+          <span class="hx-bpm">bpm <button id="hx-down" aria-label="Slower">−</button><b id="hx-bpm">120</b><button id="hx-up" aria-label="Faster">+</button></span>
+          <span id="hx-step">01 / 16</span>
+          <span class="hx-tools"><button id="hx-rand">random</button><button id="hx-clear">clear</button></span>
+        </div>
+        <div class="hx-grid" id="hx-grid"></div>
       </div>
-      <div class="hx-grid" id="hx-grid"></div>
     </section>
+    <style>
+      .hx-seq { padding-block: 60px 80px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+      .hx-head h1 { margin: 0; font-size: clamp(60px, 8vw, 118px); line-height: .84; letter-spacing: -.075em; font-weight: 900; color: var(--text); }
+      .hx-head h1 span { color: #ff5a1f; }
+      .hx-transport { display: flex; align-items: center; gap: 24px; margin-bottom: 16px; font-size: 10px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+      .hx-transport b { color: var(--text); font-weight: 500; }
+      #hx-play { width: 54px; height: 54px; border-radius: 50%; border: 0; background: #ff5a1f; color: #111; font-size: 18px; cursor: pointer; transition: transform .1s; }
+      .hx-bpm { display: flex; align-items: center; gap: 8px; }
+      .hx-bpm button, .hx-tools button { border: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; border-radius: 4px; }
+      .hx-bpm button { width: 22px; height: 22px; padding: 0; }
+      .hx-bpm b { min-width: 26px; text-align: center; }
+      .hx-tools { margin-left: auto; display: flex; gap: 8px; }
+      .hx-tools button { padding: 7px 12px; font-size: 9px; }
+      .hx-bpm button:hover, .hx-tools button:hover { border-color: #ff5a1f; color: #ff5a1f; }
+      #hx-play:active { transform: scale(.92); }
+      .hx-grid { display: grid; grid-template-columns: 54px repeat(16, 1fr); gap: 5px; }
+      .hx-grid .lbl { font-family: "DM Mono", monospace; font-size: 9px; letter-spacing: .12em; color: var(--dim); align-self: center; text-transform: uppercase; }
+      .hx-cell { aspect-ratio: 1; border-radius: 4px; background: #1a1f2b; border: 0; padding: 0; cursor: pointer; transition: background .08s, transform .08s; }
+      .hx-cell:nth-child(4n+2) { background: #222838; }
+      .hx-cell.on { background: #f4f4f6 !important; }
+      .hx-cell.on.r0 { background: #ff5a1f !important; }
+      .hx-cell.now { outline: 1px solid #ff5a1f; outline-offset: 1px; }
+      .hx-cell.on.now { transform: scale(1.12); }
+      @media (max-width: 900px) { .hx-seq { grid-template-columns: 1fr; } }
+    </style>
     <script>
     (() => {
       const rows = ["kick", "snare", "hat", "bass"];
@@ -54,10 +80,10 @@
       const bassNotes = [41, 41, 44, 39];
       const g = document.getElementById("hx-grid"), cells = [];
       rows.forEach((n, r) => {
-        const l = document.createElement("span"); l.className = "lbl" + (r ? "" : " r0t"); l.textContent = n; g.appendChild(l); cells[r] = [];
+        const l = document.createElement("span"); l.className = "lbl"; l.textContent = n; g.appendChild(l); cells[r] = [];
         for (let s = 0; s < 16; s++) {
-          const b = document.createElement("button"); b.className = "hx-cell r" + r + (s % 4 ? "" : " q") + (s % 8 ? "" : " c0") + (pat[r][s] ? " on" : ""); b.setAttribute("aria-label", n + " step " + (s + 1));
-          b.onclick = () => { pat[r][s] ^= 1; if (pat[r][s]) window.fingers?.([r]); b.classList.toggle("on", !!pat[r][s]); b.blur(); }; g.appendChild(b); cells[r][s] = b;
+          const b = document.createElement("button"); b.className = "hx-cell r" + r + (pat[r][s] ? " on" : ""); b.setAttribute("aria-label", n + " step " + (s + 1));
+          b.onclick = () => { pat[r][s] ^= 1; b.classList.toggle("on", !!pat[r][s]); b.blur(); }; g.appendChild(b); cells[r][s] = b;
         }
       });
       let ac, timer, step = 0, playing = false, bpm = 120;
@@ -86,19 +112,23 @@
       function tick() {
         const t = ac.currentTime + .02;
         cells.forEach((row, r) => { row.forEach((c, s) => c.classList.toggle("now", s === step)); if (pat[r][step]) hit(r, t, step); });
-        window.fingers?.([0, 1, 2, 3].filter(r => pat[r][step]));
         document.getElementById("hx-step").textContent = String(step + 1).padStart(2, "0") + " / 16";
         step = (step + 1) % 16;
       }
       document.getElementById("hx-play").onclick = e => {
         ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-        playing = !playing; e.currentTarget.textContent = playing ? "STOP" : "PLAY";
+        playing = !playing; e.currentTarget.textContent = playing ? "■" : "▶";
         if (playing) { ac.resume(); tick(); restart(); } else { clearInterval(timer); cells.flat().forEach(c => c.classList.remove("now")); }
       };
     })();
     </script>
 
-    <div class="spine"><span class="mono">Currently in the lab</span></div>
+    <section class="manifesto fade-in">
+      <div class="wrap manifesto-inner">
+        <span class="mono">CURRENTLY IN THE LAB</span>
+        <p>SOFTWARE</p>
+      </div>
+    </section>
 
     <section class="products wrap fade-in" id="software">
       <div class="section-head">
@@ -494,24 +524,23 @@
 
     <section class="about fade-in" id="about">
       <div class="wrap about-grid">
-        <div class="about-ribs" role="img" aria-label="A ribcage with a loudspeaker for a heart"></div>
-        <div class="about-body">
+        <div>
           <span class="mono index">04 / ABOUT</span>
           <h2>Built for<br>my sets.<br>Free for yours.</h2>
-          <div class="about-copy">
-          <p class="large">Technical Debt is my home for music software, experimental instruments, and whatever else escapes the project folder.</p>
-          <p>Every tool here started as a problem in my own setup. Ableton won't count in while Link is on, so I made Link Click. I wanted to hit record without taking my hands off the guitar, so I made Say So. If something I need doesn't exist, or only exists as expensive hardware, I build it and give it away. All plugins are free for personal and commercial use.</p>
-          <div class="maker">
-            <span class="maker-mark">&gt;_</span>
-            <div><strong>Technical Debt</strong><small class="mono">INDEPENDENT AUDIO SOFTWARE &middot; EST. 2026</small></div>
-          </div>
-        </div>
           <div class="contact">
             <span class="mono">GET IN TOUCH</span>
             <div class="contact-links">
               <a href="mailto:hello@techdebt.audio">Email <span>&#8599;</span></a>
               <a href="https://www.instagram.com/technicaldebt_tdbt/" target="_blank" rel="noopener">Instagram <span>&#8599;</span></a>
             </div>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p class="large">Technical Debt is my home for music software, experimental instruments, and whatever else escapes the project folder.</p>
+          <p>Every tool here started as a problem in my own setup. Ableton won't count in while Link is on, so I made Link Click. I wanted to hit record without taking my hands off the guitar, so I made Say So. If something I need doesn't exist, or only exists as expensive hardware, I build it and give it away. All plugins are free for personal and commercial use.</p>
+          <div class="maker">
+            <span class="maker-mark">&gt;_</span>
+            <div><strong>Technical Debt</strong><small class="mono">INDEPENDENT AUDIO SOFTWARE &middot; EST. 2026</small></div>
           </div>
         </div>
       </div>
@@ -575,6 +604,5 @@
   </dialog>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
-  <script src="bones/bones.js"></script>
 </body>
 </html>

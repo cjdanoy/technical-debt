@@ -9,13 +9,6 @@ You can edit this site with any text editor, including Notepad or Visual Studio 
 - `app.js` controls the signup popups and confirmation messages.
 - `assets/wasdaug.webp` and `assets/hh-44.webp` are the product pictures used by the page. The original full-size PNG files are kept alongside them.
 
-## The bones skin (black and bone, 1-bit)
-
-Everything for the 1-bit look is in the `bones` folder. `bones.css` loads last and sits on top of `style.css`; `bones.js` prints the big headlines and dithers the screenshots by itself, so you still just edit the normal text in the HTML.
-
-- Red (`--red`) is only for the play button and the step that's playing.
-- The full site from before this look is on the branch `backup-2026-12-25-teal`. To go back, restore `main` from that branch.
-
 ## Common changes
 
 ### Add your name

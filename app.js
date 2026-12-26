@@ -112,6 +112,19 @@ if (typingEl) {
   setTimeout(typeStep, 1200);
 }
 
+// ── Card 3D tilt effect ──
+document.querySelectorAll(".product").forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${y * -4}deg) scale(1.01)`;
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "";
+  });
+});
+
 // ── Active nav highlight on scroll ──
 const navLinks = document.querySelectorAll("nav a[href^='#']");
 const sections = [...navLinks].map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
@@ -123,7 +136,7 @@ function updateActiveNav() {
     if (section.offsetTop <= scrollY) current = section;
   });
   navLinks.forEach(a => {
-    a.classList.toggle("on", a.getAttribute("href") === "#" + current.id);
+    a.style.color = a.getAttribute("href") === "#" + current.id ? "var(--teal)" : "";
   });
 }
 window.addEventListener("scroll", updateActiveNav, { passive: true });

@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="bones/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="bones/favicon.png">
+  <meta name="theme-color" content="#5fe0d4">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
   <meta name="description" content="Say So — Voice control for Ableton Live by Technical Debt. Hands-free DAW control with constrained speech recognition and M2TM chord composing.">
   <title>Say So — Technical Debt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -426,7 +427,6 @@
       .plugin-downloads { grid-template-columns: 1fr; }
     }
   </style>
-  <link rel="stylesheet" href="bones/bones.css">
 </head>
 <body>
   <div class="grain"></div>
@@ -469,10 +469,10 @@
               <span class="dl-os">Windows</span><span class="dl-fmt mono">.zip</span><span class="dl-arrow">&#8595;</span>
             </a>
           </div>
-          <p style="margin:8px 0 0; font-family:Silk,monospace; font-size:13px; color:var(--dim); letter-spacing:.08em;">ZIP includes SaySo.exe + SaySoBridge. AbletonOSC required separately — see setup below.</p>
-          <div style="margin-top:12px; padding:12px 16px; border:3px solid #f0ece2; margin:0;">
-            <p style="margin:0; font-family:Silk,monospace; font-size:13px; letter-spacing:.1em; color:#f0ece2; font-size:14px;">WINDOWS SMARTSCREEN WARNING</p>
-            <p style="margin:6px 0 0; font-size:14px; line-height:1.6; color:var(--muted);">Windows may flag this as unrecognized. Say So is safe — it's unsigned because code signing certificates cost money and this is free software. To run it: click <strong style="color:var(--text);">More info</strong> → <strong style="color:var(--text);">Run anyway</strong>. Or right-click the .exe → Properties → check <strong style="color:var(--text);">Unblock</strong>.</p>
+          <p style="margin:8px 0 0; font-family:'DM Mono',monospace; font-size:9px; color:var(--dim); letter-spacing:.08em;">ZIP includes SaySo.exe + SaySoBridge. AbletonOSC required separately — see setup below.</p>
+          <div style="margin-top:12px; padding:12px 16px; border:1px solid rgba(255,160,50,.25); background:rgba(255,160,50,.05);">
+            <p style="margin:0; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.1em; color:#ffa032;">WINDOWS SMARTSCREEN WARNING</p>
+            <p style="margin:6px 0 0; font-size:12px; line-height:1.6; color:var(--muted);">Windows may flag this as unrecognized. Say So is safe — it's unsigned because code signing certificates cost money and this is free software. To run it: click <strong style="color:var(--text);">More info</strong> → <strong style="color:var(--text);">Run anyway</strong>. Or right-click the .exe → Properties → check <strong style="color:var(--text);">Unblock</strong>.</p>
           </div>
         </div>
       </div>
@@ -846,7 +846,7 @@
       <div style="margin-top:32px; display:flex; flex-direction:column; gap:8px;">
         <div style="padding:20px 24px; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:24px;">
           <div>
-            <p style="margin:0 0 4px; font-family:Silk,monospace; font-size:13px; letter-spacing:.13em; color:var(--teal);">CHEAT SHEET</p>
+            <p style="margin:0 0 4px; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.13em; color:var(--teal);">CHEAT SHEET</p>
             <p style="margin:0; font-size:14px; font-weight:700; color:var(--text);">Say So — Command Reference PDF</p>
             <p style="margin:4px 0 0; font-size:12px; color:var(--muted);">All commands on one page. Print it or keep it open while you work.</p>
           </div>
@@ -854,7 +854,7 @@
         </div>
         <div style="padding:20px 24px; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:24px;">
           <div>
-            <p style="margin:0 0 4px; font-family:Silk,monospace; font-size:13px; letter-spacing:.13em; color:var(--teal);">AI REFERENCE</p>
+            <p style="margin:0 0 4px; font-family:'DM Mono',monospace; font-size:9px; letter-spacing:.13em; color:var(--teal);">AI REFERENCE</p>
             <p style="margin:0; font-size:14px; font-weight:700; color:var(--text);">Say So — Manifest (for AI troubleshooting)</p>
             <p style="margin:4px 0 0; font-size:12px; color:var(--muted);">Upload this to an AI assistant for help troubleshooting. Contains the full technical reference — architecture, commands, known limitations, and fixes.</p>
           </div>
@@ -937,7 +937,7 @@
   </div>
 
   <footer style="padding:32px 0; border-top:1px solid var(--border); text-align:center;">
-    <p style="margin:0; font-family:Silk,monospace; font-size:13px; color:var(--dim); letter-spacing:.12em;">
+    <p style="margin:0; font-family:'DM Mono',monospace; font-size:9px; color:var(--dim); letter-spacing:.12em;">
       &copy; 2026 TECHNICAL DEBT &mdash; <a href="index.html" style="color:var(--dim); text-decoration:none;">ALL PLUGINS</a>
     </p>
   </footer>
@@ -949,6 +949,5 @@
   <form id="signup-form" style="display:none"></form>
   <input id="email" style="display:none">
   <script src="app.js"></script>
-  <script src="bones/bones.js"></script>
 </body>
 </html>
