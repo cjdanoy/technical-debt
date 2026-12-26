@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#5fe0d4">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="bones/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="bones/favicon.png">
   <meta name="description" content="KR-12 Kit Runner — Step-sequenced drum machine VST by Technical Debt. 12 voices, per-step probability, swing, pattern slots. Free for Windows.">
   <title>KR-12 — Technical Debt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,6 +84,7 @@
     @media (max-width: 900px) { .plugin-hero-inner { grid-template-columns: 1fr; gap: 40px; } .media-grid { grid-template-columns: 1fr; } .features-grid { grid-template-columns: 1fr 1fr; } .specs-inner { grid-template-columns: 1fr; gap: 60px; } }
     @media (max-width: 620px) { .plugin-hero h1 { font-size: 60px; } .features-grid { grid-template-columns: 1fr; } .plugin-downloads { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="bones/bones.css">
 </head>
 <body>
   <div class="grain"></div>
@@ -166,7 +166,7 @@
             <div class="audio-player-label mono" id="now-playing-label">NOW PLAYING</div>
             <audio id="audio-player" controls></audio>
           </div>
-          <p style="margin-top:16px; font-family:'DM Mono',monospace; font-size:9px; color:var(--dim); letter-spacing:.1em;">AUDIO DEMOS COMING SOON</p>
+          <p style="margin-top:16px; font-family:Silk,monospace; font-size:13px; color:var(--dim); letter-spacing:.1em;">AUDIO DEMOS COMING SOON</p>
         </div>
       </div>
     </section>
@@ -341,5 +341,6 @@
     const header = document.querySelector("header");
     window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 40), { passive: true });
   </script>
+  <script src="bones/bones.js"></script>
 </body>
 </html>

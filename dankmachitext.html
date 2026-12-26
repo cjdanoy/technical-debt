@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#5fe0d4">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="bones/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="bones/favicon.png">
   <meta name="description" content="Dank Machine XT — DAW-synced groove instrument by Technical Debt. Paint drums, bass, and leads on a 16-step grid. Free for Windows.">
   <title>Dank Machine XT — Technical Debt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -350,6 +349,7 @@
       .plugin-downloads { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="bones/bones.css">
 </head>
 <body>
   <div class="grain"></div>
@@ -449,7 +449,7 @@
             <audio id="audio-player" controls></audio>
           </div>
 
-          <p style="margin-top:16px; font-family:'DM Mono',monospace; font-size:9px; color:var(--dim); letter-spacing:.1em;">AUDIO DEMOS COMING SOON</p>
+          <p style="margin-top:16px; font-family:Silk,monospace; font-size:13px; color:var(--dim); letter-spacing:.1em;">AUDIO DEMOS COMING SOON</p>
         </div>
 
       </div>
@@ -652,5 +652,6 @@
       header.classList.toggle("scrolled", window.scrollY > 40);
     }, { passive: true });
   </script>
+  <script src="bones/bones.js"></script>
 </body>
 </html>
