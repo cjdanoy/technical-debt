@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5fe0d4">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <meta name="description" content="Wavehoard — a Chrome extension that records tab audio, finds its BPM and key, and keeps it in a sample library. By Technical Debt.">
+  <title>Wavehoard — Technical Debt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Plugin page specific ── */
+    .plugin-hero {
+      padding-top: 72px;
+      padding-bottom: 80px;
+      border-bottom: 1px solid var(--border);
+    }
+    .plugin-hero-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .plugin-screenshot {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #080a10;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .plugin-screenshot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+    .plugin-screenshot-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      padding: 6px 10px;
+      background: rgba(13,13,16,.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      font-family: "DM Mono", monospace;
+      font-size: 8px;
+      letter-spacing: .12em;
+      color: var(--teal);
+    }
+    .plugin-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .plugin-id {
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .13em;
+    }
+    .plugin-hero h1 {
+      margin: 0;
+      font-size: 80px;
+      line-height: .88;
+      letter-spacing: -.08em;
+      color: var(--text);
+    }
+    .plugin-type {
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .14em;
+      color: var(--teal);
+    }
+    .plugin-tagline {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 400px;
+    }
+    .plugin-status-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .plugin-status-row .status {
+      position: static;
+      padding: 6px 10px;
+      background: rgba(95,224,212,.08);
+      border: 1px solid rgba(95,224,212,.2);
+      color: var(--teal);
+    }
+    .plugin-version {
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .1em;
+    }
+    .plugin-downloads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .plugin-downloads .download-btn {
+      padding: 16px 18px;
+    }
+
+    /* ── Media section ── */
+    .media-section {
+      padding-block: 100px;
+      border-bottom: 1px solid var(--border);
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .video-block h2 {
+      margin: 0 0 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--muted);
+    }
+    .video-embed {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #080a10;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .video-embed iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--dim);
+    }
+    .video-placeholder .play-icon {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      color: var(--teal);
+    }
+    .video-placeholder p {
+      margin: 0;
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .12em;
+    }
+    .audio-block h2 {
+      margin: 0 0 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: var(--muted);
+    }
+    .demo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .demo-track {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color .15s;
+    }
+    .demo-track:hover { border-color: var(--teal); }
+    .demo-track.active { border-color: var(--teal); background: rgba(95,224,212,.06); }
+    .demo-play {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: var(--teal);
+      flex-shrink: 0;
+      transition: .15s;
+    }
+    .demo-track.active .demo-play,
+    .demo-track:hover .demo-play {
+      background: var(--teal);
+      color: var(--bg);
+      border-color: var(--teal);
+    }
+    .demo-info { flex: 1; min-width: 0; }
+    .demo-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .demo-desc {
+      display: block;
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .08em;
+      margin-top: 2px;
+    }
+    .demo-duration {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      color: var(--dim);
+      flex-shrink: 0;
+    }
+    .audio-player-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .audio-player-bar.visible { display: block; }
+    .audio-player-bar audio {
+      width: 100%;
+      height: 32px;
+      accent-color: var(--teal);
+    }
+    .audio-player-label {
+      font-family: "DM Mono", monospace;
+      font-size: 8px;
+      letter-spacing: .1em;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    /* ── Features ── */
+    .features-section {
+      padding-block: 100px;
+      border-bottom: 1px solid var(--border);
+    }
+    .features-section h2 {
+      margin: 12px 0 56px;
+      font-size: 42px;
+      letter-spacing: -.05em;
+      color: var(--text);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .feature-card {
+      padding: 32px 28px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .feature-num {
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .13em;
+      color: var(--teal);
+    }
+    .feature-card h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -.03em;
+      color: var(--text);
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* ── Specs ── */
+    .specs-section {
+      padding-block: 100px;
+    }
+    .specs-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+    .specs-section h2 {
+      margin: 12px 0 36px;
+      font-size: 42px;
+      letter-spacing: -.05em;
+      color: var(--text);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .spec-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table td {
+      padding: 13px 0;
+      font-size: 13px;
+    }
+    .spec-table td:first-child {
+      color: var(--dim);
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      letter-spacing: .1em;
+      width: 140px;
+      padding-right: 20px;
+    }
+    .spec-table td:last-child { color: var(--text); }
+    .changelog { display: flex; flex-direction: column; gap: 0; }
+    .changelog-entry {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .changelog-entry:first-child { border-top: 1px solid var(--border); }
+    .changelog-version {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .changelog-version strong {
+      font-family: "DM Mono", monospace;
+      font-size: 11px;
+      color: var(--teal);
+    }
+    .changelog-version span {
+      font-family: "DM Mono", monospace;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: .1em;
+    }
+    .changelog-entry ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .changelog-entry li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── Back nav ── */
+    .back-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .back-nav:hover { color: var(--teal); }
+    .back-nav span { font-size: 14px; }
+
+    /* ── CTA strip ── */
+    .cta-strip {
+      padding-block: 80px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .cta-strip h2 {
+      margin: 0 0 8px;
+      font-size: 42px;
+      letter-spacing: -.05em;
+      color: var(--text);
+    }
+    .cta-strip p {
+      margin: 0 0 32px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .cta-buttons {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .cta-buttons .download-btn {
+      min-width: 200px;
+    }
+
+    @media (max-width: 900px) {
+      .plugin-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .media-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .specs-inner { grid-template-columns: 1fr; gap: 60px; }
+    }
+    @media (max-width: 620px) {
+      .plugin-hero h1 { font-size: 60px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .plugin-downloads { grid-template-columns: 1fr; }
+    }
+
+    .plugin-screenshot.device { display:grid; place-items:center; padding:48px; }
+    .plugin-screenshot.device img { width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .plugin-screenshot.device .plugin-screenshot-badge { top:16px; bottom:auto; }
+    .device-section { padding-block: 100px; border-bottom: 1px solid var(--border); }
+    .device-grid { display:grid; grid-template-columns: 1.2fr .8fr; gap:56px; align-items:center; }
+    .device-frame { background:#080a10; border:1px solid var(--border); padding:56px; display:grid; place-items:center; }
+    .device-frame img { width:100%; max-width:720px; height:auto; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+    .device-section h2 { margin:12px 0 20px; font-size:42px; letter-spacing:-.05em; color:var(--text); }
+    .device-section p { color:var(--muted); font-size:15px; line-height:1.7; margin:0 0 14px; }
+    .plugin-downloads.single, .cta-buttons.single { grid-template-columns:1fr; }
+    @media (max-width: 900px) { .device-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header>
+    <a class="logo" href="index.html" aria-label="Technical Debt home">
+      <span class="logo-icon">
+        <span class="glyph">&gt;_</span>
+        <span class="accent-bar"></span>
+      </span>
+      <span>TECHNICAL<br>DEBT</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#software">Software</a>
+      <a href="index.html#extensions">Extensions</a>
+      <a href="index.html#archive">Archive</a>
+      <a href="index.html#about">About</a>
+    </nav>
+    <a class="back-nav" href="index.html#extensions"><span>&#8592;</span> All extensions</a>
+  </header>
+
+  <main>
+
+    <section class="plugin-hero wrap">
+      <div class="plugin-hero-inner">
+        <div class="plugin-screenshot device ext">
+          <img src="assets/Wavehoard.png" alt="Wavehoard popup, idle and recording a tab">
+          <span class="plugin-screenshot-badge mono">CHROME EXTENSION</span>
+        </div>
+        <div class="plugin-meta">
+          <div class="plugin-id mono">TD-010</div>
+          <img class="ext-icon" src="assets/Wavehoard icon.png" alt="Wavehoard icon" width="72" height="72">
+          <h1>Wavehoard</h1>
+          <p class="plugin-type">CHROME EXTENSION · TAB SAMPLER</p>
+          <p class="plugin-tagline">Hear something in a browser tab, hit record, keep it. Wavehoard works out the BPM and key, files it in your hoard and hands you a clean WAV or MP3 when you want it in a track.</p>
+          <div class="plugin-status-row">
+            <span class="status mono"><i></i> COMING SOON</span>
+            <span class="plugin-version mono">V1.3.0 &mdash; GOOGLE CHROME</span>
+          </div>
+          <!-- DOWNLOAD: swap for the button once the file is released -->
+          <p class="dl-soon mono">Download coming soon</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="device-section wrap">
+      <div class="device-grid">
+        <div>
+          <span class="mono index">WHY I MADE IT</span>
+          <h2>Feed the snake.</h2>
+          <p>The extension I found for this costs money to use, so I built my own and added what I wanted on top.</p><p>Everything you grab lands in the Hoard, a library you can search by name, tag, key or BPM. The viper on the front opens its jaw to whatever is playing, and the picture tears when it gets loud.</p>
+        </div>
+        <div class="device-frame ext"><img src="assets/Wavehoard hoard.png" alt="The Hoard: recorded sounds with waveforms, BPM and key"></div>
+      </div>
+    </section>
+
+    <section class="features-section wrap">
+      <span class="mono index">FEATURES</span>
+      <h2>What it does</h2>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <span class="feature-num mono">01</span>
+          <h3>Record any tab</h3>
+          <p>Takes the audio straight from the tab as 24-bit WAV or 320k MP3, with no length cap. It keeps recording after the popup closes.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-num mono">02</span>
+          <h3>BPM and key</h3>
+          <p>Every sound is analyzed when it lands. If it guesses wrong, halve it, double it or type in your own.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-num mono">03</span>
+          <h3>Remember the last minute</h3>
+          <p>Turn it on and it holds the last 60 seconds in memory, so you can save something you already heard.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-num mono">04</span>
+          <h3>The Hoard</h3>
+          <p>Tags, filters and search, including keys that mix with the one you pick. Import your own files too.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-num mono">05</span>
+          <h3>Cut and export</h3>
+          <p>Cut a piece out by whole bars, then export one sound or the whole library as a ZIP, with BPM and key in the file names.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-num mono">06</span>
+          <h3>Effects and tools</h3>
+          <p>Gain, bass, saturation and crunch on the live tab, recorded in or not. Plus a piano, tap tempo and metronome.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="specs-section wrap">
+      <div class="specs-inner">
+        <div>
+          <span class="mono index">SPECS</span>
+          <h2>Technical details</h2>
+          <table class="spec-table">
+            <tr><td>TYPE</td><td>Chrome extension</td></tr>
+            <tr><td>REQUIRES</td><td>Google Chrome 116 or newer</td></tr>
+            <tr><td>EXPORTS</td><td>24-bit WAV, 320k MP3, ZIP</td></tr>
+            <tr><td>SAMPLE RATE</td><td>44.1 or 48 kHz</td></tr>
+            <tr><td>SHORTCUT</td><td>Alt + Shift + R starts and stops recording</td></tr>
+            <tr><td>STORAGE</td><td>On your computer. Nothing is uploaded</td></tr>
+            <tr><td>VERSION</td><td>1.3.0</td></tr>
+          </table>
+        </div>
+        <div>
+          <span class="mono index">USING IT</span>
+          <h2>Good to know</h2>
+          <div class="changelog">
+            <div class="changelog-entry">
+              <div class="changelog-version"><strong>01</strong><span>RECORD</span></div>
+              <ul><li>Open the tab you want, click the snake in the toolbar and press Record this tab.</li></ul>
+            </div>
+            <div class="changelog-entry">
+              <div class="changelog-version"><strong>02</strong><span>EXPORT</span></div>
+              <ul><li>Recordings live inside Chrome until you export them. Removing the extension deletes them, so export what you want to keep.</li></ul>
+            </div>
+            <div class="changelog-entry">
+              <div class="changelog-version"><strong>03</strong><span>LIMITS</span></div>
+              <ul><li>Copy-protected sites may record as silence. Clear your samples before you release anything with them.</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-strip">
+      <div class="wrap">
+        <h2>Coming soon</h2>
+        <p style="margin-bottom:0">The download goes up here when it’s ready.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <a class="logo" href="index.html" aria-label="Technical Debt home">
+          <span class="logo-icon">
+            <span class="glyph">&gt;_</span>
+            <span class="accent-bar"></span>
+          </span>
+          <span>TECHNICAL<br>DEBT</span>
+        </a>
+        <p>Free software for unfinished ideas.<br>All plugins free for personal &amp; commercial use.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html#software">Software</a>
+        <a href="index.html#extensions">Extensions</a>
+        <a href="index.html#archive">Archive</a>
+        <a href="index.html#about">About</a>
+      </nav>
+      <div class="footer-socials">
+        <span class="mono">FIND US</span>
+        <div class="social-links">
+          <a href="https://github.com/cjdanoy/technical-debt" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+          <a href="https://www.instagram.com/technicaldebt_tdbt/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="SoundCloud">SoundCloud</a>
+        </div>
+        <span class="mono footer-copy">INDEPENDENT &middot; FREE &amp; OPEN SOURCE &middot; EST. 2026</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

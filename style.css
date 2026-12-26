@@ -320,3 +320,21 @@ dialog > small { color: var(--dim); font-size: 9px; }
   .legacy .product-copy h3 { font-size: 22px; }
   .legacy .product .description, .legacy .product .status, .void-section .void-body p { display: none; }
 }
+
+/* Chrome extensions */
+.products.extensions { padding-top: 0; }
+.product-image.product-image-ext img { width: 82%; box-shadow: none; filter: drop-shadow(0 24px 40px rgba(0,0,0,.6)); }
+.ext-icon { width: 64px; height: 64px; margin-top: 30px; border-radius: 14px; border: 1px solid var(--border); }
+.ext-icon + h3, .ext-icon + h1 { margin-top: 20px; }
+.product-copy ul + .dl-soon { margin-top: auto; border-top: 0; }
+.plugin-meta .ext-icon { width: 72px; height: 72px; margin: 0; }
+.plugin-meta .ext-icon + h1 { margin: 0; }
+.plugin-screenshot.device.ext { aspect-ratio: 4/3; padding: 62px 36px 28px; }
+.plugin-screenshot.device.ext img { box-shadow: none; filter: drop-shadow(0 20px 36px rgba(0,0,0,.6)); }
+.device-frame.ext { padding: 28px; }
+.plugin-meta .dl-soon { margin: 0; padding: 0; border: 0; }
+@media (max-width: 620px) {
+  .products.extensions { padding-top: 0; }
+  .plugin-screenshot.device.ext { aspect-ratio: auto; padding: 60px 16px 20px; }
+  .device-frame.ext { padding: 12px; }
+}
