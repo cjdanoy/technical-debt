@@ -329,7 +329,7 @@ dialog > small { color: var(--dim); font-size: 9px; }
 .product-copy ul + .dl-soon { margin-top: auto; border-top: 0; }
 .plugin-meta .ext-icon { width: 72px; height: 72px; margin: 0; }
 .plugin-meta .ext-icon + h1 { margin: 0; }
-.plugin-screenshot.device.ext { aspect-ratio: 4/3; padding: 62px 36px 28px; }
+.plugin-screenshot.device.ext { aspect-ratio: auto; padding: 62px 36px 32px; }
 .plugin-screenshot.device.ext img { box-shadow: none; filter: drop-shadow(0 20px 36px rgba(0,0,0,.6)); }
 .device-frame.ext { padding: 28px; }
 .plugin-meta .dl-soon { margin: 0; padding: 0; border: 0; }
